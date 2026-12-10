@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims Investigation System - Step 3 Wireframes</title>
+<style>
+:root{--ink:#1f2933;--mute:#6b7785;--line:#c9d1da;--bg:#f3f5f7;--card:#fff;--acc:#2f5f8a;--warn:#8a5a00;--warnbg:#fff4d6;--bad:#9b2c2c;--badbg:#fde8e8;--ok:#226b3a;--okbg:#e4f4e9}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--ink);color:#fff;padding:8px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font-size:15px}header .sp{flex:1}
+.layout{display:flex;min-height:calc(100vh - 45px)}
+nav{width:210px;background:#fff;border-right:1px solid var(--line);padding:8px;flex:none}
+nav h4{margin:10px 6px 4px;font-size:11px;text-transform:uppercase;color:var(--mute)}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 8px;border-radius:4px;cursor:pointer;font:inherit}
+nav button.on{background:var(--acc);color:#fff}
+main{flex:1;padding:16px;min-width:0}
+h2{margin:0 0 2px;font-size:19px}.sub{color:var(--mute);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:14px}
+.cols{display:grid;gap:12px;align-items:start}
+.c3{grid-template-columns:240px minmax(0,1fr) 300px}.c2{grid-template-columns:minmax(0,1fr) 340px}.c2e{grid-template-columns:1fr 1fr}
+@media(max-width:1000px){.c3,.c2,.c2e{grid-template-columns:1fr}nav{width:150px}}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute)}
+.btn{border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:4px;padding:5px 10px;cursor:pointer;font:inherit}
+.btn.p{background:var(--acc);color:#fff}.btn:disabled{opacity:.4;cursor:not-allowed}
+.tag{display:inline-block;border-radius:10px;padding:0 8px;font-size:12px;background:#e8ecf0;white-space:nowrap}
+.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}.ok{background:var(--okbg);color:var(--ok)}
+.doc{border:1px dashed var(--line);background:#fafbfc;min-height:330px;padding:16px;color:var(--mute)}
+.bar{height:9px;background:#e3e7ec;border-radius:3px;margin:9px 0}
+.hl{background:#ffe58a;color:var(--ink);padding:2px 4px}
+.chip{border:1px solid var(--acc);color:var(--acc);border-radius:3px;font-size:11px;padding:0 4px;cursor:pointer;background:#fff}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:4px;padding:5px;width:100%}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{border-left:3px solid var(--acc);padding:6px 10px;background:#eef3f8;margin-top:12px;font-size:13px}
+.phone{width:330px;max-width:100%;border:10px solid var(--ink);border-radius:28px;background:#fff;padding:14px}
+#toast{position:fixed;bottom:16px;right:16px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;display:none;max-width:360px}
+section{display:none}section.on{display:block}
+.ro{background:var(--warnbg);color:var(--warn);padding:6px 10px;border-radius:4px;margin-bottom:12px}
+section.noaccess>:not(.ro):not(h2){display:none}
+[inert]{opacity:.55}
+.ai{border:1px solid var(--line);border-left:5px solid #6b4fa0;background:#fff;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.ai.none{border-left-color:var(--line);color:var(--mute)}
+.k{display:inline-block;border-radius:3px;padding:0 6px;font-size:11px;font-weight:600;margin-right:6px}
+.k.ag{background:#6b4fa0;color:#fff}.k.gen{background:#e8e1f5;color:#4a3478}
+nav button.dim{opacity:.4}
+</style>
+</head>
+<body>
+<header>
+  <b>Claims Investigation &amp; Assessment — Wireframes</b>
+  <span class="tag warn">Low-fidelity · all data is fictitious</span>
+  <span class="sp"></span>
+  <label style="margin:0;color:#fff">Acting as
+    <select id="role" style="width:auto" autocomplete="off">
+      <option value="CPE">Claims Processing Executive</option>
+      <option value="CA">Claims Assessor</option>
+      <option value="MR">Medical Reviewer</option>
+      <option value="CIO">Investigation Officer</option>
+      <option value="SCM">Senior Claims Manager</option>
+    </select>
+  </label>
+</header>
+<div class="layout">
+<nav id="nav"></nav>
+<main>
+
+<section id="queue">
+  <h2>S02 · My Work Queue</h2><div class="sub" id="qsub"></div>
+  <div class="card"><div class="row"><input placeholder="Search claim no, policy, insured, hospital" style="max-width:360px"><select style="width:auto"><option>All statuses</option></select></div></div>
+  <div class="card"><table><thead><tr><th>Claim</th><th>Insured / Hospital</th><th>Route</th><th>Status</th><th>Flags</th><th>Age</th><th></th></tr></thead><tbody id="qrows"></tbody></table></div>
+  <div class="note">Landing page for every role (DD-03). Rows and the Open button change with the role selected at the top (DD-18).</div>
+</section>
+
+<section id="intake">
+  <h2>S05 · S06 · Create Case, Upload and Tag</h2><div class="sub">One file per document, tagged at upload (DD-01)</div>
+  <div class="card"><h3>Case details</h3><div class="cols c2e">
+    <div><label>Intake route<select><option>Reimbursement</option><option>Cashless – post-discharge</option></select></label><label>Claim number<input value="CLM-DEMO-1042"></label><label>Policy number<input value="POL-DEMO-77"></label></div>
+    <div><label>Insured / patient<input value="Test Patient A"></label><label>Hospital<input value="Sample Hospital"></label><label>Admission – discharge<input value="02-11-2026 – 06-11-2026"></label></div></div></div>
+  <div class="card"><h3>Documents</h3><table><thead><tr><th>File</th><th>Document type</th><th>Document date</th><th>Source</th></tr></thead><tbody id="files"></tbody></table>
+    <div class="row" style="margin-top:8px"><button class="btn" onclick="addFile()">+ Add file</button><button class="btn p" onclick="startPrep()">Upload</button></div></div>
+  <div class="card" id="prep" style="display:none"><h3>S08 · Background preparation</h3><table id="prepT"></table>
+    <button class="btn" onclick="go('verify')">Open case verification</button></div>
+  <div class="note">Preparation starts by itself and shows live status (DD-02). A failed file is retried, then marked for re-upload (DD-06).</div>
+</section>
+
+<section id="verify">
+  <h2>S09 · Document Verification</h2><div class="sub">CLM-DEMO-1042 · Reimbursement · Processing complete</div>
+  <div class="cols c3">
+    <div class="card"><h3>Checklist</h3><table>
+      <tr><td>Claim form Part A<br><span class="tag">critical</span></td><td><span class="tag ok">received</span></td></tr>
+      <tr><td>Discharge summary<br><span class="tag">critical</span></td><td><span class="tag ok">received</span></td></tr>
+      <tr><td>Final bill<br><span class="tag">critical</span></td><td><span class="tag warn" id="billTag">flagged</span></td></tr>
+      <tr><td>Claim form Part B<br><span class="tag">critical</span></td><td><span class="tag bad" id="partB">missing</span></td></tr>
+      <tr><td>Pharmacy bills<br><span class="tag">non-critical</span></td><td><span class="tag bad" id="pharm">missing</span></td></tr></table></div>
+    <div class="card"><h3>Final bill · page 1</h3><div class="doc"><div class="bar"></div><div class="bar" style="width:70%"></div><p><span class="hl">Total payable: ₹ 84,500</span></p><div class="bar"></div><div class="bar" style="width:55%"></div><div class="bar"></div></div></div>
+    <div>
+      <div class="card" id="flag1"><h3><span class="tag warn">Low confidence</span> Total amount</h3><label>Extracted value<input value="84500"></label><div class="row"><button class="btn p" onclick="resolve('flag1')">Confirm</button><button class="btn" onclick="resolve('flag1')">Save correction</button></div></div>
+      <div class="card" id="flag2"><h3><span class="tag warn">Tag mismatch</span></h3>Tagged "Pharmacy bill", looks like "Final bill".<div class="row" style="margin-top:8px"><button class="btn p" onclick="resolve('flag2')">Use Final bill</button><button class="btn" onclick="resolve('flag2')">Keep my tag</button></div></div>
+      <div class="card"><h3>Gaps</h3><div class="row"><button class="btn" onclick="go('rfi')">Request information</button><button class="btn" onclick="waive('pharm','waived','Non-critical: waived with your reason.')">Waive pharmacy bills</button><button class="btn" onclick="waive('partB','awaiting R-SCM','Critical: needs Senior Claims Manager approval.');go('waiver')">Request waiver: Part B</button></div></div>
+      <button class="btn p" id="send" disabled onclick="setRole('CA','assess')">Send to assessment</button>
+      <div class="sub" id="sendWhy">Resolve 2 flags first</div>
+    </div>
+  </div>
+  <div class="note">Missing documents do not block hand-off (DD-07). Unresolved flags on uploaded files do. Waivers depend on criticality (DD-08).</div>
+</section>
+
+<section id="assess">
+  <h2>S12 · Assessment Walkthrough</h2><div class="sub">CLM-DEMO-1042 · <span id="tally"></span> · Claim Form Part B missing</div>
+  <div class="cols c3">
+    <div class="card"><h3>Sections</h3><div>Claim summary<br><b>Findings</b><br>Mismatches<br>Policy &amp; clauses<br>Missing documents<br>My findings</div></div>
+    <div id="items"></div>
+    <div><div class="card"><h3>Source evidence</h3><div class="doc" id="evid" style="min-height:160px">Click a source link on any item.</div></div>
+      <div class="card"><h3>S13 · Ask the case</h3><label>Question<input id="q" value="When was the patient admitted?"></label><button class="btn" onclick="ask('ans')">Ask</button><div id="ans"></div></div></div>
+  </div>
+  <div class="card"><h3>S14 · Referral recommendation</h3><div class="row"><select style="width:auto"><option>Refer for investigation</option><option>No referral</option></select><input placeholder="Reason (required)" style="max-width:320px">
+    <button class="btn p" id="recBtn" disabled onclick="setRole('SCM','referral')">Submit recommendation</button><button class="btn" onclick="go('note')">No referral → draft Assessment Note</button></div></div>
+  <div class="note">Medical and non-medical items are worked in parallel; the Assessor owns the case (DD-09). Switch role to Medical Reviewer to see the other lane. Every item needs a decision before submitting.</div>
+</section>
+
+<section id="referral">
+  <h2>S15 · S16 · Referral Decision</h2><div class="sub">CLM-DEMO-1042 · recommended by the Claims Assessor</div>
+  <div class="cols c2">
+    <div class="card"><h3>Referral pack</h3><p><b>Reason:</b> Bill dates do not match the discharge summary.</p><p>Triggering finding: admission date differs by one day <span class="chip">Discharge summary p1</span> <span class="chip">Final bill p1</span></p></div>
+    <div class="card"><h3>Decision</h3><label>Investigation type<select><option>Hospitalisation verification</option><option>Bill verification</option></select></label><label>Assign to<select><option>Officer One (3 open cases)</option><option>Officer Two (6 open cases)</option></select></label><label>Reason (required)<textarea></textarea></label>
+      <div class="row"><button class="btn p" onclick="setRole('CIO','invest')">Refer</button><button class="btn" onclick="setRole('CA','assess')">Return to assessor</button><button class="btn" onclick="setRole('CA','note')">No investigation</button></div></div>
+  </div>
+  <div class="note">A referral starts only from the Assessor's recommendation (DD-10).</div>
+</section>
+
+<section id="invest">
+  <h2>S17 · S18 · S19 · Investigation Workspace</h2><div class="sub">CLM-DEMO-1042 · Hospitalisation verification · target date 18-12-2026</div>
+  <div class="cols c2">
+    <div>
+      <div class="card"><h3>Verification checklist</h3><table id="checks"></table><button class="btn" onclick="addCheck()">+ Add point</button></div>
+      <div class="card"><h3>Evidence mapping proposed by AI</h3><table>
+        <tr><td>ward_register.jpg</td><td>supports <b>admission date</b></td><td><button class="btn" onclick="mapped(this)">Accept</button> <button class="btn" onclick="toast('Choose another checklist point.')">Re-map</button></td></tr>
+        <tr><td>interview_note.jpg</td><td><span class="tag warn">could not read handwriting</span></td><td><button class="btn" onclick="toast('Manual entry form opens.')">Enter manually</button></td></tr></table></div>
+    </div>
+    <div><div class="card"><h3><span class="tag bad">Contradiction</span></h3>Ward register shows admission on 03-11; discharge summary says 02-11.</div>
+      <div class="card"><h3>Ask the case</h3><label>Question<input value="Which documents mention the admission date?"></label><button class="btn" onclick="ask('ans2')">Ask</button><div id="ans2"></div></div>
+      <button class="btn p" id="ready" disabled onclick="toDraft()">Ready to draft report</button><div class="sub">Enabled when every point has a status</div></div>
+  </div>
+  <div class="note">The officer uploads raw evidence, the AI maps it, the officer confirms (DD-11).</div>
+</section>
+
+<section id="mobile">
+  <h2>S20 · Mobile Evidence Upload</h2><div class="sub">Phone browser, Investigation Officer (DD-12)</div>
+  <div class="phone"><b>CLM-DEMO-1042</b><div class="sub">Sample Hospital · 3 points open</div>
+    <button class="btn" style="width:100%;padding:24px" onclick="toast('Camera or file picker opens.')">📷 Take photo / choose file</button>
+    <label style="margin-top:10px">Evidence type<select><option>Register page</option><option>Statement</option><option>Photo</option><option>Recording</option></select></label>
+    <label>Short note<textarea></textarea></label>
+    <button class="btn p" style="width:100%" onclick="mobileSend()">Submit</button><div id="mstat" class="sub"></div></div>
+  <div class="note">Retries while the page stays open; no offline queue (DD-21). Mapping happens later on desktop.</div>
+</section>
+
+<section id="editor">
+  <h2>S21 · Investigation Report Editor</h2><div class="sub" id="editorSub">Draft v1</div>
+  <div class="cols c2"><div id="editorSecs"></div>
+    <div><div class="card"><h3>Source evidence</h3><div class="doc" id="editorEvid" style="min-height:160px">Click a trace chip.</div></div>
+      <button class="btn p" onclick="submitDoc('editor')">Submit for review</button></div></div>
+  <div class="note">AI drafts from confirmed findings only. Observations and Conclusion are written by people only (DD-13). Hand-typed text is marked "author text" (DD-20). Sections shown are a subset of the template.</div>
+</section>
+
+<section id="review">
+  <h2>S22 · Investigation Report Review</h2><div class="sub" id="reviewSub">Nothing submitted yet</div>
+  <div class="cols c2"><div id="reviewSecs"></div>
+    <div class="card"><h3>Decision</h3><div class="row"><button class="btn p" onclick="approve('review')">Approve</button><button class="btn" onclick="ret('review')">Return for correction</button></div><hr><label>Reason to reopen<textarea id="why"></textarea></label><button class="btn" onclick="reopen()">Reopen investigation</button></div></div>
+  <div class="note">Returns need a section comment, and only those sections unlock (DD-14). Reopening needs a reason and locks the draft (DD-15).</div>
+</section>
+
+<section id="note">
+  <h2>S21 · Assessment Note Editor</h2><div class="sub" id="noteSub">Draft v1</div>
+  <div class="cols c2"><div id="noteSecs"></div>
+    <div><div class="card"><h3>Source evidence</h3><div class="doc" id="noteEvid" style="min-height:160px">Click a trace chip.</div></div>
+      <button class="btn p" onclick="submitDoc('note')">Submit for review</button></div></div>
+  <div class="note">Every claim ends in this note, referred or not (UC-08, DD-22). The recommendation is written by the Assessor; the claim decision stays outside the system (BR-001). Section list is a proposal until the client template arrives.</div>
+</section>
+
+<section id="noteReview">
+  <h2>S22 · Assessment Note Review</h2><div class="sub" id="noteReviewSub">Nothing submitted yet</div>
+  <div class="cols c2"><div id="noteReviewSecs"></div>
+    <div class="card"><h3>Decision</h3><div class="row"><button class="btn p" onclick="approve('noteReview')">Approve</button><button class="btn" onclick="ret('noteReview')">Return for correction</button></div></div></div>
+  <div class="note">An approved note goes to export (DD-22).</div>
+</section>
+
+<section id="export">
+  <h2>S23 · Export and Close</h2><div class="sub">CLM-DEMO-1042 · <span class="tag ok" id="st">Report Approved</span></div>
+  <div class="cols c2e">
+    <div class="card"><h3>Export</h3><label><span>Includes sign-off block and evidence index</span></label><button class="btn p" onclick="exp()">Export DOCX + PDF</button><table id="hist"></table></div>
+    <div class="card"><h3>Close</h3><p>Closing makes the case read-only.</p><button class="btn" id="close" onclick="closeCase()">Close case</button></div>
+  </div>
+  <div class="note">PDF is the official locked copy (DD-16). Closing is a separate action (DD-17).</div>
+</section>
+
+
+<section id="signin">
+  <h2>S01 · Sign-in</h2><div class="sub">No real credentials are used in this wireframe</div>
+  <div class="card" style="max-width:360px"><label>User ID<input placeholder="employee id"></label><label>Password<input disabled placeholder="(not used in wireframe)"></label>
+    <label>Sign in as (users with several roles can switch later)<select id="signRole"><option value="CPE">Claims Processing Executive</option><option value="CA">Claims Assessor</option><option value="MR">Medical Reviewer</option><option value="CIO">Investigation Officer</option><option value="SCM">Senior Claims Manager</option></select></label>
+    <button class="btn p" onclick="setRole($('signRole').value,'queue')">Sign in</button></div>
+  <div class="note">Each user lands on the queue for their role (DD-03, DD-18).</div>
+</section>
+
+<section id="search">
+  <h2>S03 · Case Search</h2><div class="sub">Shows only cases you are permitted to see; searches are logged</div>
+  <div class="card"><div class="cols c2e"><label>Claim number<input id="sq" oninput="doSearch()" placeholder="try 1042"></label><label>Status<select id="ss" onchange="doSearch()"><option value="">Any</option><option>Under Assessment</option><option>Under Investigation</option><option>Closed</option></select></label></div></div>
+  <div class="card"><table><thead><tr><th>Claim</th><th>Insured</th><th>Status</th><th></th></tr></thead><tbody id="sres"></tbody></table></div>
+</section>
+
+<section id="notify">
+  <h2>S04 · Notifications</h2><div class="sub">In-app only in wave 1 (DD-19)</div>
+  <div class="card"><table>
+    <tr><td>Preparation finished, 1 file failed</td><td>CLM-DEMO-1042</td><td><button class="btn" onclick="go('verify')">Open</button></td></tr>
+    <tr><td>Report returned with section comments</td><td>CLM-DEMO-1030</td><td><button class="btn" onclick="go('note')">Open</button></td></tr>
+    <tr><td>Waiver needs approval</td><td>CLM-DEMO-1038</td><td><button class="btn" onclick="go('waiver')">Open</button></td></tr>
+    <tr><td>Investigation reopened</td><td>CLM-DEMO-1015</td><td><button class="btn" onclick="go('invest')">Open</button></td></tr></table></div>
+</section>
+
+<section id="overview">
+  <h2>S07 · Case Overview</h2><div class="sub">CLM-DEMO-1042 · Reimbursement · <span class="tag">Under Assessment</span> · Owner: Claims Assessor · 1 day in status</div>
+  <div class="card"><div class="row"><span class="tag ok">New</span>→<span class="tag ok">Processing</span>→<span class="tag warn">Under Assessment</span>→<span class="tag">Investigation (if referred)</span>→<span class="tag">Report</span>→<span class="tag">Review</span>→<span class="tag">Closed</span></div></div>
+  <div class="cols c2e">
+    <div class="card"><h3>Key facts</h3><table><tr><td>Insured</td><td>Test Patient A</td></tr><tr><td>Hospital</td><td>Sample Hospital</td></tr><tr><td>Claimed</td><td>₹ 84,500</td></tr><tr><td>Documents</td><td>4 uploaded, 2 missing</td></tr></table></div>
+    <div class="card"><h3>Open items</h3><p><span class="tag bad">missing</span> Claim form Part B</p><p><span class="tag warn">failed</span> lab.jpg: re-upload</p>
+      <div class="row"><button class="btn p" onclick="go('assess')">Continue work</button><button class="btn" onclick="go('audit')">Timeline</button><button class="btn" onclick="go('rfi')">Request information</button><button class="btn" onclick="toast('Senior Claims Manager only: choose a new owner and give a reason (DD-23).')">Reassign</button></div></div>
+  </div>
+</section>
+
+<section id="rfi">
+  <h2>S10 · Request for Information</h2><div class="sub">CLM-DEMO-1042 · drafted by AI from the gaps, edited by you</div>
+  <div class="cols c2"><div class="card"><label>Send to<select><option>Hospital</option><option>Claimant</option></select></label>
+    <label>Letter<textarea rows="9">Subject: Documents needed for claim CLM-DEMO-1042
+
+Please send the following:
+1. Claim form Part B
+2. Pharmacy bills
+
+Regards,
+Claims team</textarea></label></div>
+    <div class="card"><h3>Gaps included</h3><label><input type="checkbox" checked style="width:auto"> Claim form Part B</label><label><input type="checkbox" checked style="width:auto"> Pharmacy bills</label>
+      <button class="btn p" onclick="go('overview');toast('Marked as sent. Case is Awaiting Information and the ageing clock has started.')">Mark as sent</button></div></div>
+  <div class="note">The letter is sent outside the system in wave 1.</div>
+</section>
+
+<section id="waiver">
+  <h2>S11 · Waiver</h2><div class="sub">CLM-DEMO-1038 · Claim form Part B <span class="tag">critical</span></div>
+  <div class="cols c2e"><div class="card" id="wReq"><h3>Request (Processing Executive)</h3><label>Reason (required)<textarea id="wr"></textarea></label><button class="btn" onclick="needs('wr','Waiver request sent to the Senior Claims Manager.')">Send request</button></div>
+    <div class="card" id="wDec"><h3>Decision (Senior Claims Manager)</h3><label>Reason (required)<textarea id="wd"></textarea></label><div class="row"><button class="btn p" onclick="needs('wd','Waiver approved and recorded.')">Approve</button><button class="btn" onclick="needs('wd','Waiver rejected. The document is still required.')">Reject</button></div></div></div>
+  <div class="note">Non-critical documents are waived directly by the Processing Executive (DD-08).</div>
+</section>
+
+<section id="audit">
+  <h2>S24 · Timeline and Audit</h2><div class="sub">CLM-DEMO-1042 · read-only</div>
+  <div class="card"><table><thead><tr><th>When</th><th>Who (role used)</th><th>Event</th><th>Reason / detail</th></tr></thead>
+    <tr><td>08-12 10:02</td><td>User One (Processing)</td><td>Case created</td><td>Reimbursement</td></tr>
+    <tr><td>08-12 10:09</td><td>System</td><td>AI preparation run 1</td><td>1 file failed after retry</td></tr>
+    <tr><td>08-12 11:30</td><td>User One (Processing)</td><td>Flag resolved</td><td>Total amount confirmed</td></tr>
+    <tr><td>09-12 09:15</td><td>User Two (Assessor)</td><td>Finding accepted</td><td>Admission date mismatch</td></tr>
+    <tr><td>09-12 16:40</td><td>User Three (Manager)</td><td>Referred</td><td>Dates do not match</td></tr></table></div>
+</section>
+
+<section id="config">
+  <h2>S25 · Configuration</h2><div class="sub">Senior Claims Manager in wave 1</div>
+  <div class="card"><div class="row" id="tabs"></div></div>
+  <div class="card" id="tabBody"></div>
+  <div class="note">Every change is versioned and audited.</div>
+</section>
+
+<section id="dash">
+  <h2>S26 · Operations Dashboard</h2><div class="sub">Read-only · sample numbers</div>
+  <div class="cols c2e">
+    <div class="card"><h3>Cases by status</h3><table><tr><td>Under Assessment</td><td>12</td><td>oldest 4d</td></tr><tr><td>Under Investigation</td><td>7</td><td>oldest 9d</td></tr><tr><td>Awaiting Information</td><td>5</td><td>oldest 14d</td></tr><tr><td>Under Review</td><td>3</td><td>oldest 2d</td></tr></table></div>
+    <div class="card"><h3>Investigator workload</h3><table><tr><td>Officer One</td><td>3 open</td></tr><tr><td>Officer Two</td><td>6 open</td></tr></table></div>
+    <div class="card"><h3>Ageing</h3><table><tr><td>0–2 days</td><td>11</td></tr><tr><td>3–7 days</td><td>10</td></tr><tr><td>over 7 days</td><td>6</td></tr></table></div>
+    <div class="card"><h3>Quality signals</h3><table><tr><td>Failed preparations</td><td>2</td></tr><tr><td>Reports returned</td><td>18%</td></tr><tr><td>Waivers requested</td><td>4</td></tr></table></div></div>
+</section>
+
+<section id="reopenCase">
+  <h2>S27 · Reopen Case</h2><div class="sub">CLM-DEMO-1021 · Closed · Senior Claims Manager only</div>
+  <div class="card" style="max-width:460px"><label>Return to<select id="rt"><option>Under Assessment</option><option>Awaiting Information</option></select></label><label>Reason (required)<textarea id="rr"></textarea></label>
+    <button class="btn p" onclick="needs('rr','Case reopened to '+$('rt').value+'.')">Reopen</button></div>
+</section>
+
+</main></div>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const screens=[['signin','S01 Sign-in','Start'],['queue','S02 Work queue','Start'],['search','S03 Search','Start'],['notify','S04 Notifications','Start'],['overview','S07 Case overview','Start'],['intake','S05/06/08 Intake','Intake'],['verify','S09 Verification','Intake'],['rfi','S10 Request info','Intake'],['waiver','S11 Waiver','Intake'],['assess','S12–14 Walkthrough','Assessment'],['referral','S15/16 Referral','Assessment'],['invest','S17–19 Investigation','Investigation'],['mobile','S20 Mobile upload','Investigation'],['editor','S21 Investigation report','Report'],['review','S22 Report review','Report'],['note','S21 Assessment note','Report'],['noteReview','S22 Note review','Report'],['export','S23 Export & close','Report'],['reopenCase','S27 Reopen case','Report'],['audit','S24 Timeline & audit','Oversight'],['config','S25 Configuration','Oversight'],['dash','S26 Dashboard','Oversight']];
+let g='';screens.forEach(([id,name,grp])=>{if(grp!==g){g=grp;$('nav').innerHTML+=`<h4>${grp}</h4>`}$('nav').innerHTML+=`<button data-s="${id}" onclick="go('${id}')">${name}</button>`});
+const access={intake:['CPE','SCM'],verify:['CPE','CA SCM'],rfi:['CPE CA','MR SCM'],waiver:['CPE SCM',''],assess:['CA MR','CPE CIO SCM'],referral:['SCM','CA'],invest:['CIO','CA SCM'],mobile:['CIO',''],editor:['CIO','CA SCM'],review:['SCM','CA CIO'],note:['CA','SCM'],noteReview:['SCM','CA'],export:['CPE SCM',''],reopenCase:['SCM',''],config:['SCM',''],dash:['','SCM']};
+const level=(id,r)=>!access[id]?'E':access[id][0].split(' ').includes(r)?'E':access[id][1].split(' ').includes(r)?'V':'';
+const AG='ag',G='gen';
+const ai={intake:[[G,'Reads scans (OCR), checks tags, extracts fields'],[AG,'Background run: policy-clause and cross-document checks']],
+verify:[[G,'Confidence flags and tag-mismatch detection']],
+rfi:[[G,'Drafts the letter from the gap list']],
+assess:[[AG,'Findings: retrieves policy clauses and case pages, compares them, cites sources'],[AG,'Ask the case (S13): multi-step search of this case, answers with page citations']],
+invest:[[AG,'Suggests verification points for the investigation type'],[AG,'Maps field evidence to points and looks for contradictions across documents'],[AG,'Ask the case (S13)']],
+mobile:[[G,'Uploaded files are read in the background; mapping happens on S19']],
+editor:[[G,'Writes the draft and redoes one section, using confirmed findings only (no free search)']],
+note:[[G,'Writes the draft from confirmed findings and the approved report (no free search)']],
+overview:[[G,'Shows the AI-prepared claim summary']]};
+function paint(id){const s=$(id),r=$('role').value,l=level(id,r);
+s.querySelectorAll(':scope>.ro,:scope>.ai').forEach(e=>e.remove());
+s.classList.toggle('noaccess',!l);
+[...s.children].forEach(c=>{if(c.tagName!=='H2')c.inert=l==='V'&&!['sub','note'].some(x=>c.classList.contains(x))});
+const a=ai[id];
+s.querySelector('h2').insertAdjacentHTML('afterend',(l==='E'?'':`<div class="ro">${l?'View only for your role. Switch "Acting as" to act on this screen.':'Your role has no access to this screen.'}</div>`)+(a?`<div class="ai">${a.map(x=>`<div><span class="k ${x[0]}">${x[0]===AG?'AGENTIC RAG':'OTHER AI'}</span>${x[1]}</div>`).join('')}</div>`:'<div class="ai none">No AI on this screen</div>'));
+if(id==='waiver'){$('wReq').inert=r!=='CPE';$('wDec').inert=r!=='SCM'}
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('dim',!level(b.dataset.s,r)))}
+function go(id){paint(id);document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));history.replaceState(null,'','#'+id);scrollTo(0,0)}
+let tt;function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(tt);tt=setTimeout(()=>$('toast').style.display='none',6000)}
+
+const queues={
+CPE:[['CLM-DEMO-1042','Reimbursement','Processing','<span class="tag warn">2 flags</span>','1d','verify'],['CLM-DEMO-1038','Reimbursement','Awaiting Information','<span class="tag bad">missing</span>','6d','verify'],['CLM-DEMO-1021','Reimbursement','Report Approved','','2d','export']],
+CA:[['CLM-DEMO-1042','Reimbursement','Under Assessment','<span class="tag bad">1 missing</span>','1d','assess'],['CLM-DEMO-1030','Reimbursement','Returned for Correction','','3d','note']],
+MR:[['CLM-DEMO-1042','Reimbursement','Under Assessment','<span class="tag">2 medical items</span>','1d','assess']],
+CIO:[['CLM-DEMO-1042','Reimbursement','Under Investigation','<span class="tag bad">contradiction</span>','2d','invest'],['CLM-DEMO-0998','Cashless post-discharge','Under Investigation','','5d','invest']],
+SCM:[['CLM-DEMO-1042','Reimbursement','Referral recommended','','1d','referral'],['CLM-DEMO-1015','Cashless post-discharge','Under Review','','2d','review'],['CLM-DEMO-1038','Reimbursement','Waiver approval','<span class="tag warn">critical doc</span>','1d','verify']]};
+function render(){const r=$('role').value;$('qsub').textContent=$('role').selectedOptions[0].text+' · '+queues[r].length+' items';
+$('qrows').innerHTML=queues[r].map(q=>`<tr><td>${q[0]}</td><td>Test patient · Sample Hospital</td><td>${q[1]}</td><td><span class="tag">${q[2]}</span></td><td>${q[3]}</td><td>${q[4]}</td><td><button class="btn" onclick="go('${q[5]}')">Open</button></td></tr>`).join('');items()}
+function setRole(r,s){$('role').value=r;render();go(s)}
+$('role').onchange=()=>{render();go('queue')};
+
+const files=[['claim_form_a.pdf','Claim form Part A'],['discharge.pdf','Discharge summary'],['bill.pdf','Pharmacy bill'],['lab.jpg','Lab report']];
+function fileRow(f){return `<tr><td>${f[0]}</td><td><select><option>${f[1]}</option><option>Final bill</option><option>Other</option></select></td><td><input type="date"></td><td><select><option>Claimant</option><option>Hospital</option><option>Insurer</option><option>Other</option></select></td></tr>`}
+$('files').innerHTML=files.map(fileRow).join('');
+function addFile(){const f=['extra_'+(files.length+1)+'.pdf','Other'];files.push(f);$('files').insertAdjacentHTML('beforeend',fileRow(f))}
+let timers=[];function startPrep(){timers.forEach(clearTimeout);$('prep').style.display='';const steps=files.map(f=>f[0]).concat(['Claim summary','Gaps and mismatches','Policy checks']);
+const set=(i,t,c)=>{$('p'+i).textContent=t;$('p'+i).className='tag '+c};
+$('prepT').innerHTML=steps.map((s,i)=>`<tr><td>${s}</td><td><span class="tag" id="p${i}">Queued</span></td></tr>`).join('');
+steps.forEach((s,i)=>{timers.push(setTimeout(()=>set(i,'Processing','warn'),400*i+200));
+if(s==='lab.jpg'){timers.push(setTimeout(()=>set(i,'Retrying','warn'),400*i+900),setTimeout(()=>set(i,'Failed – re-upload','bad'),400*i+1800))}else timers.push(setTimeout(()=>set(i,'Done','ok'),400*i+900))})}
+
+let open=2;function resolve(id){const c=$(id);if(c.dataset.done)return;c.dataset.done=1;c.innerHTML='<span class="tag ok">Resolved</span>';open--;$('send').disabled=open>0;$('sendWhy').textContent=open?'Resolve '+open+' flag first':'Missing documents travel with the case as flags';if(!open){$('billTag').textContent='received';$('billTag').className='tag ok'}}
+function waive(id,text,msg){$(id).textContent=text;$(id).className='tag warn';toast(msg)}
+
+const find=[['Non-medical','Admission date differs between discharge summary and final bill.','High','Discharge summary p1'],['Medical','Length of stay appears long for the recorded diagnosis.','Low','Discharge summary p2'],['Non-medical','Policy was active on the admission date.','High','Policy schedule p1'],['Medical','Lab report does not support the recorded fever.','Medium','Lab report p1']];
+const done={};function items(){const r=$('role').value;
+$('items').innerHTML=find.map((f,i)=>{const mine=(r==='CA'&&f[0]==='Non-medical')||(r==='MR'&&f[0]==='Medical');
+return `<div class="card"><div class="row"><span class="tag">${f[0]}</span><span class="tag ${f[2]==='High'?'ok':'warn'}">${f[2]} confidence</span><span class="tag">Owner: ${f[0]==='Medical'?'Medical Reviewer':'Assessor'}</span></div><p>${f[1]} <button class="chip" onclick="show('evid','${f[3]}')">${f[3]}</button></p>
+${done[i]?`<span class="tag ok">${done[i]}</span>`:mine?`<div class="row">${['Accept','Correct','Reject'].map(a=>`<button class="btn" onclick="decide(${i},'${a}ed')">${a}</button>`).join('')}<button class="btn" onclick="retag(${i})">Re-tag</button></div>`:'<span class="sub">Waiting for the owner</span>'}</div>`}).join('');
+const n=Object.keys(done).length;$('tally').textContent=n+' of '+find.length+' items decided';$('recBtn').disabled=!(r==='CA'&&n===find.length)}
+function decide(i,a){done[i]=a;items()}
+function retag(i){find[i][0]=find[i][0]==='Medical'?'Non-medical':'Medical';items()}
+function show(box,src){$(box).innerHTML=`<b>${src}</b><div class="bar"></div><p><span class="hl">Highlighted source text</span></p><div class="bar" style="width:60%"></div>`}
+function ask(box){$(box).innerHTML='<p>The documents record admission on 02-11-2026. <span class="chip">Discharge summary p1</span></p><span class="sub">Answers come only from this case\'s documents.</span>'}
+
+const points=['Admission date','Patient identity','Treating doctor'];
+function checks(){const old=[...document.querySelectorAll('#checks select')].map(s=>s.value);
+$('checks').innerHTML=points.map((p,i)=>`<tr><td>${p}</td><td><select onchange="ready()">${['Open','Confirmed','Contradicted','Unverifiable'].map(o=>`<option ${old[i]===o?'selected':''}>${o}</option>`).join('')}</select></td></tr>`).join('');ready()}
+function ready(){$('ready').disabled=[...document.querySelectorAll('#checks select')].some(s=>s.value==='Open')}
+function addCheck(){points.push('New verification point');checks()}
+function mapped(b){b.parentElement.innerHTML='<span class="tag ok">Mapped</span>'}
+function mobileSend(){$('mstat').textContent='Uploading…';setTimeout(()=>$('mstat').textContent='Connection lost, retrying…',700);setTimeout(()=>$('mstat').textContent='Uploaded ✓',1900)}
+
+const docs={
+editor:{name:'Investigation Report',rv:'review',author:'CIO',secs:[['1 · Case details','Claim CLM-DEMO-1042, Test Patient A, Sample Hospital.','Case record'],['4 · Findings','Admission date in the ward register differs by one day.','Register p1'],['8 · Type-specific verification','Patient identity was confirmed.','Interview note p1'],['9 · Observations',''],['10 · Conclusion','']]},
+note:{name:'Assessment Note',rv:'noteReview',author:'CA',secs:[['Claim summary','Reimbursement claim of ₹ 84,500 for hospitalisation from 02-11-2026 to 06-11-2026.','Final bill p1'],['Confirmed findings','Admission date differs between documents.','Discharge summary p1'],['Policy conditions','The policy was active on the admission date.','Policy schedule p1'],['Investigation outcome','Not referred, or: see the approved Investigation Report.','Case record'],['Missing and waived documents','Claim form Part B is missing.','Checklist'],["Assessor's observations and recommendation",'']]}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const vals=k=>[...document.querySelectorAll('#'+k+'Secs textarea')].map(t=>t.value);
+for(const k in docs){const d=docs[k];d.left=d.secs.map(()=>3);d.typed={};d.v=1;
+$(k+'Secs').innerHTML=d.secs.map((s,i)=>{const human=!s[2];return `<div class="card"><h3>${s[0]} ${human?'<span class="tag warn">written by a person only</span>':''}</h3><textarea rows="3" oninput="authored('${k}',${i})" placeholder="${human?'Write here':''}">${s[1]}</textarea><div class="row" style="margin-top:6px">${human?'':`<button class="chip" onclick="show('${k}Evid','${s[2]}')">${s[2]}</button><button class="btn rg" id="${k}rg${i}" onclick="regen('${k}',${i})">Refine / regenerate (3 of 3 left)</button>`}<span class="tag" id="${k}at${i}" style="display:none">author text</span></div></div>`}).join('')}
+function regen(k,i){const d=docs[k];if(!d.left[i])return;d.left[i]--;const b=$(k+'rg'+i);b.textContent=`Refine / regenerate (${d.left[i]} of 3 left)`;b.disabled=!d.left[i];toast('Only this section was redrafted from its traced findings. The earlier version is kept.')}
+function authored(k,i){docs[k].typed[i]=true;$(k+'at'+i).style.display=''}
+function lock(k,open){document.querySelectorAll('#'+k+'Secs textarea').forEach((t,i)=>{t.readOnly=!open(i);const b=$(k+'rg'+i);if(b)b.disabled=!open(i)||!docs[k].left[i]})}
+function submitDoc(k){const d=docs[k],now=vals(k);if(now.some(t=>!t.trim()))return toast('Fill every mandatory section first, including the sections only a person can write.');
+const old=d.sent;d.sent=now;
+$(d.rv+'Sub').textContent=d.name+' · version '+d.v+(old?' · changes shown':'');
+$(d.rv+'Secs').innerHTML=d.secs.map((s,i)=>`<div class="card"><h3>${s[0]} ${d.typed[i]?'<span class="tag">author text</span>':''}</h3><p>${old&&old[i]!==now[i]?`<del style="color:var(--bad)">${esc(old[i])}</del> <ins style="color:var(--ok)">${esc(now[i])}</ins>`:esc(now[i])}</p><label>Section comment<textarea class="cm"></textarea></label></div>`).join('');
+setRole('SCM',d.rv)}
+const keyOf=rv=>rv==='review'?'editor':'note';
+function ret(rv){const k=keyOf(rv),d=docs[k];if(!d.sent)return toast('Nothing has been submitted yet.');const c=[...document.querySelectorAll('#'+rv+'Secs .cm')].map(t=>!!t.value.trim());if(!c.some(x=>x))return toast('Add at least one section comment.');d.v++;$(k+'Sub').textContent='Returned for correction · version '+d.v+' · only commented sections are editable';lock(k,i=>c[i]);setRole(d.author,k)}
+function approve(rv){const k=keyOf(rv);if(!docs[k].sent)return toast('Nothing has been submitted yet.');lock(k,()=>false);
+if(k==='editor'){setRole('CA','note');toast('Investigation Report approved. The Assessor now writes the Assessment Note (DD-22).')}else{setRole('SCM','export');toast('Assessment Note approved. Ready to export.')}}
+function reopen(){if(!docs.editor.sent)return toast('Nothing has been submitted yet.');if(!$('why').value.trim())return toast('A reason is required.');lock('editor',()=>false);setRole('CIO','invest');toast('Investigation reopened. Evidence kept, draft locked.')}
+function toDraft(){lock('editor',()=>true);go('editor')}
+let n=0;function exp(){n++;$('hist').insertAdjacentHTML('beforeend',`<tr><td>Export ${n}</td><td>DOCX + locked PDF</td><td>logged with user and time</td></tr>`)}
+function closeCase(){$('st').textContent='Closed';$('close').disabled=true;toast('Case closed. The Senior Claims Manager can reopen it with a reason.')}
+
+function needs(id,msg){if(!$(id).value.trim())return toast('A reason is required.');toast(msg)}
+const all=[['CLM-DEMO-1042','Test Patient A','Under Assessment'],['CLM-DEMO-0998','Test Patient B','Under Investigation'],['CLM-DEMO-0950','Test Patient C','Closed']];
+function doSearch(){const r=all.filter(c=>c[0].includes($('sq').value.trim())&&(!$('ss').value||c[2]===$('ss').value));$('sres').innerHTML=r.length?r.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="tag">${c[2]}</span></td><td><button class="btn" onclick="go('overview')">Open</button></td></tr>`).join(''):'<tr><td colspan="4">No matching cases</td></tr>'}
+const cfg={'Document types':['Claim form Part A','Discharge summary','Final bill'],'Checklists':['Claim form Part A — critical','Claim form Part B — critical','Pharmacy bills — non-critical'],'Extraction fields':['Admission date','Total amount'],'Checks':['Admission date matches across documents'],'Clause categories':['Waiting period','Exclusion'],'Date conditions':['Admission within policy period'],'Templates':['Investigation Report','Assessment Note'],'Regeneration limit':['3 per section (placeholder, not decided)'],'Investigation types':['Hospitalisation verification','Bill verification']};
+function tab(k){$('tabs').innerHTML=Object.keys(cfg).map(n=>`<button class="btn ${n===k?'p':''}" onclick="tab('${n}')">${n}</button>`).join('');$('tabBody').innerHTML=`<h3>${k} <span class="tag">sample</span></h3><table>${cfg[k].map(v=>`<tr><td>${v}</td><td><button class="btn" onclick="toast('Edit form opens. Saving creates a new version.')">Edit</button></td></tr>`).join('')}</table>`}
+doSearch();tab('Checklists');checks();render();go(screens.some(s=>s[0]===location.hash.slice(1))?location.hash.slice(1):'queue');
+</script>
+</body>
+</html>
