@@ -1,0 +1,2 @@
+check_id,name,category,fields_compared (;),document_type_ids (;),matching_rule,tolerance_type,tolerance_value,client_confirmed
+CHK-008,Bill arithmetic,financial,line_items;bill_total,DT-FINAL-BILL,numeric_sum_equals,absolute_inr,1,false

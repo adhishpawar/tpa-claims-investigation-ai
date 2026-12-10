@@ -1,0 +1,392 @@
+{
+  "config_id": "extraction_fields",
+  "version": "0.1-illustrative",
+  "_illustrative": true,
+  "source_refs": [
+    "FR-014",
+    "FR-015",
+    "FR-017",
+    "FR-022",
+    "OQ-19",
+    "IN-23"
+  ],
+  "canonical_fields": [
+    "admission_date",
+    "bill_date",
+    "bill_number",
+    "bill_total",
+    "claimed_amount",
+    "days_billed",
+    "diagnosis",
+    "discharge_date",
+    "first_inception_date",
+    "hospital_name",
+    "insured_name",
+    "insurer",
+    "line_items",
+    "patient_age",
+    "patient_gender",
+    "patient_name",
+    "policy_end_date",
+    "policy_number",
+    "policy_start_date",
+    "procedure",
+    "product",
+    "sum_insured",
+    "treating_doctor"
+  ],
+  "field_lists": [
+    {
+      "document_type_id": "DT-CLAIM-FORM-A",
+      "fields": [
+        {
+          "field_id": "policy_number",
+          "label": "Policy number",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": true,
+          "summary_section": "policy",
+          "example": "ILLUS-POL-0000001"
+        },
+        {
+          "field_id": "patient_name",
+          "label": "Patient name",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": true,
+          "summary_section": "patient",
+          "example": "ILLUS-Patient A"
+        },
+        {
+          "field_id": "patient_age",
+          "label": "Patient age",
+          "data_type": "integer",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "patient",
+          "example": 45
+        },
+        {
+          "field_id": "patient_gender",
+          "label": "Patient gender",
+          "data_type": "enum",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "patient",
+          "example": "F",
+          "enum_values": [
+            "M",
+            "F",
+            "Other"
+          ]
+        },
+        {
+          "field_id": "hospital_name",
+          "label": "Hospital name",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "hospitalisation",
+          "example": "ILLUS-City Hospital"
+        },
+        {
+          "field_id": "admission_date",
+          "label": "Date of admission",
+          "data_type": "date",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "hospitalisation",
+          "example": "2026-01-05"
+        },
+        {
+          "field_id": "discharge_date",
+          "label": "Date of discharge",
+          "data_type": "date",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "hospitalisation",
+          "example": "2026-01-08"
+        },
+        {
+          "field_id": "diagnosis",
+          "label": "Diagnosis",
+          "data_type": "string",
+          "mandatory": false,
+          "personal_data": false,
+          "summary_section": "medical",
+          "example": "ILLUS-Acute gastroenteritis"
+        },
+        {
+          "field_id": "claimed_amount",
+          "label": "Amount claimed",
+          "data_type": "currency_inr",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "billing",
+          "example": 45000.0
+        }
+      ]
+    },
+    {
+      "document_type_id": "DT-DISCHARGE-SUMMARY",
+      "fields": [
+        {
+          "field_id": "patient_name",
+          "label": "Patient name",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": true,
+          "summary_section": "patient",
+          "example": "ILLUS-Patient A"
+        },
+        {
+          "field_id": "patient_age",
+          "label": "Patient age",
+          "data_type": "integer",
+          "mandatory": false,
+          "personal_data": false,
+          "summary_section": "patient",
+          "example": 45
+        },
+        {
+          "field_id": "patient_gender",
+          "label": "Patient gender",
+          "data_type": "enum",
+          "mandatory": false,
+          "personal_data": false,
+          "summary_section": "patient",
+          "example": "F",
+          "enum_values": [
+            "M",
+            "F",
+            "Other"
+          ]
+        },
+        {
+          "field_id": "hospital_name",
+          "label": "Hospital name",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "hospitalisation",
+          "example": "ILLUS-City Hospital"
+        },
+        {
+          "field_id": "admission_date",
+          "label": "Date of admission",
+          "data_type": "date",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "hospitalisation",
+          "example": "2026-01-05"
+        },
+        {
+          "field_id": "discharge_date",
+          "label": "Date of discharge",
+          "data_type": "date",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "hospitalisation",
+          "example": "2026-01-08"
+        },
+        {
+          "field_id": "diagnosis",
+          "label": "Final diagnosis",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "medical",
+          "example": "ILLUS-Acute gastroenteritis"
+        },
+        {
+          "field_id": "procedure",
+          "label": "Procedure / treatment",
+          "data_type": "string",
+          "mandatory": false,
+          "personal_data": false,
+          "summary_section": "medical",
+          "example": "ILLUS-IV fluids, conservative"
+        },
+        {
+          "field_id": "treating_doctor",
+          "label": "Treating doctor",
+          "data_type": "string",
+          "mandatory": false,
+          "personal_data": true,
+          "summary_section": "medical",
+          "example": "ILLUS-Dr X"
+        }
+      ]
+    },
+    {
+      "document_type_id": "DT-FINAL-BILL",
+      "fields": [
+        {
+          "field_id": "patient_name",
+          "label": "Patient name",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": true,
+          "summary_section": "patient",
+          "example": "ILLUS-Patient A"
+        },
+        {
+          "field_id": "hospital_name",
+          "label": "Hospital name",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "hospitalisation",
+          "example": "ILLUS-City Hospital"
+        },
+        {
+          "field_id": "bill_number",
+          "label": "Bill number",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "billing",
+          "example": "ILLUS-B-0001"
+        },
+        {
+          "field_id": "bill_date",
+          "label": "Bill date",
+          "data_type": "date",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "billing",
+          "example": "2026-01-08"
+        },
+        {
+          "field_id": "admission_date",
+          "label": "Date of admission",
+          "data_type": "date",
+          "mandatory": false,
+          "personal_data": false,
+          "summary_section": "hospitalisation",
+          "example": "2026-01-05"
+        },
+        {
+          "field_id": "discharge_date",
+          "label": "Date of discharge",
+          "data_type": "date",
+          "mandatory": false,
+          "personal_data": false,
+          "summary_section": "hospitalisation",
+          "example": "2026-01-08"
+        },
+        {
+          "field_id": "days_billed",
+          "label": "Room days billed",
+          "data_type": "integer",
+          "mandatory": false,
+          "personal_data": false,
+          "summary_section": "billing",
+          "example": 3
+        },
+        {
+          "field_id": "line_items",
+          "label": "Bill line items (description, category, qty, amount)",
+          "data_type": "table",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "billing",
+          "example": [
+            {
+              "description": "ILLUS-Room rent",
+              "category": "room",
+              "qty": 3,
+              "amount": 9000.0
+            }
+          ]
+        },
+        {
+          "field_id": "bill_total",
+          "label": "Stated bill total",
+          "data_type": "currency_inr",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "billing",
+          "example": 45000.0
+        }
+      ]
+    },
+    {
+      "document_type_id": "DT-POL-SCHEDULE",
+      "fields": [
+        {
+          "field_id": "policy_number",
+          "label": "Policy number",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": true,
+          "summary_section": "policy",
+          "example": "ILLUS-POL-0000001"
+        },
+        {
+          "field_id": "insured_name",
+          "label": "Insured name",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": true,
+          "summary_section": "policy",
+          "example": "ILLUS-Insured A"
+        },
+        {
+          "field_id": "insurer",
+          "label": "Insurer",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "policy",
+          "example": "ILLUS-Insurer 1"
+        },
+        {
+          "field_id": "product",
+          "label": "Product name",
+          "data_type": "string",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "policy",
+          "example": "ILLUS-Product 1"
+        },
+        {
+          "field_id": "policy_start_date",
+          "label": "Policy start date",
+          "data_type": "date",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "policy",
+          "example": "2025-04-01"
+        },
+        {
+          "field_id": "policy_end_date",
+          "label": "Policy end date",
+          "data_type": "date",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "policy",
+          "example": "2026-03-31"
+        },
+        {
+          "field_id": "first_inception_date",
+          "label": "First inception date",
+          "data_type": "date",
+          "mandatory": false,
+          "personal_data": false,
+          "summary_section": "policy",
+          "example": "2022-04-01"
+        },
+        {
+          "field_id": "sum_insured",
+          "label": "Sum insured",
+          "data_type": "currency_inr",
+          "mandatory": true,
+          "personal_data": false,
+          "summary_section": "policy",
+          "example": 500000.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "extraction_fields.schema.json",
+  "title": "Extraction field lists",
+  "description": "Fields to extract per document type (FR-014, FR-022, OQ-19). Example values must be fictitious.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "config_id",
+    "version",
+    "_illustrative",
+    "field_lists"
+  ],
+  "properties": {
+    "config_id": {
+      "const": "extraction_fields"
+    },
+    "version": {
+      "type": "string",
+      "description": "Client-maintained version, e.g. 0.1"
+    },
+    "_illustrative": {
+      "type": "boolean",
+      "description": "true while the content is a sample, not client-confirmed"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Project IDs this file serves (OQ-, FR-, BR-, IN-)"
+    },
+    "field_lists": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "document_type_id",
+          "fields"
+        ],
+        "properties": {
+          "document_type_id": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_id",
+                "label",
+                "data_type",
+                "mandatory",
+                "example"
+              ],
+              "properties": {
+                "field_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "data_type": {
+                  "enum": [
+                    "string",
+                    "date",
+                    "datetime",
+                    "integer",
+                    "decimal",
+                    "currency_inr",
+                    "boolean",
+                    "enum",
+                    "table"
+                  ]
+                },
+                "mandatory": {
+                  "type": "boolean"
+                },
+                "personal_data": {
+                  "type": "boolean"
+                },
+                "enum_values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "summary_section": {
+                  "enum": [
+                    "patient",
+                    "policy",
+                    "hospitalisation",
+                    "medical",
+                    "billing",
+                    "other"
+                  ]
+                },
+                "example": {
+                  "description": "Fictitious example; prefix strings with ILLUS-"
+                },
+                "notes": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "canonical_fields": {
+      "type": "array",
+      "description": "Shared field vocabulary used by consistency checks",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

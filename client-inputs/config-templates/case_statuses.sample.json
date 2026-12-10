@@ -1,0 +1,239 @@
+{
+  "config_id": "case_statuses",
+  "version": "0.1-from-SRS-7.1",
+  "_illustrative": true,
+  "source_refs": [
+    "SRS 7.1",
+    "FR-005",
+    "FR-058",
+    "BR-001",
+    "to_be_workflow.md s3"
+  ],
+  "special_targets": [
+    "PREVIOUS"
+  ],
+  "statuses": [
+    {
+      "id": "ST-NEW",
+      "name": "New",
+      "meaning": "Case created; no documents processed",
+      "terminal": false
+    },
+    {
+      "id": "ST-PROCESSING",
+      "name": "Processing",
+      "meaning": "Documents being read",
+      "terminal": false
+    },
+    {
+      "id": "ST-UNDER-ASSESSMENT",
+      "name": "Under Assessment",
+      "meaning": "Information available for review",
+      "terminal": false
+    },
+    {
+      "id": "ST-AWAITING-INFO",
+      "name": "Awaiting Information",
+      "meaning": "Information request open; work paused",
+      "terminal": false
+    },
+    {
+      "id": "ST-UNDER-INVESTIGATION",
+      "name": "Under Investigation",
+      "meaning": "Referred to an Investigation Officer",
+      "terminal": false
+    },
+    {
+      "id": "ST-REPORT-DRAFT",
+      "name": "Report in Draft",
+      "meaning": "A report draft exists",
+      "terminal": false
+    },
+    {
+      "id": "ST-UNDER-REVIEW",
+      "name": "Under Review",
+      "meaning": "Report submitted",
+      "terminal": false
+    },
+    {
+      "id": "ST-RETURNED",
+      "name": "Returned for Correction",
+      "meaning": "Reviewer returned the report",
+      "terminal": false
+    },
+    {
+      "id": "ST-REPORT-APPROVED",
+      "name": "Report Approved",
+      "meaning": "Report signed off (describes the report, never the claim)",
+      "terminal": false
+    },
+    {
+      "id": "ST-CLOSED",
+      "name": "Closed",
+      "meaning": "Read-only",
+      "terminal": true
+    }
+  ],
+  "transitions": [
+    {
+      "id": "TR-01",
+      "from": "ST-NEW",
+      "to": "ST-PROCESSING",
+      "trigger": "Documents uploaded",
+      "actor_roles": [
+        "SYSTEM"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-02",
+      "from": "ST-PROCESSING",
+      "to": "ST-UNDER-ASSESSMENT",
+      "trigger": "Processing complete or user proceeds after failure",
+      "actor_roles": [
+        "SYSTEM",
+        "R-CPE",
+        "R-CA"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-03",
+      "from": "ST-UNDER-ASSESSMENT",
+      "to": "ST-AWAITING-INFO",
+      "trigger": "User sets, with an open information request",
+      "actor_roles": [
+        "R-CPE",
+        "R-CA",
+        "R-MR"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-04",
+      "from": "ST-UNDER-INVESTIGATION",
+      "to": "ST-AWAITING-INFO",
+      "trigger": "User sets, with an open information request",
+      "actor_roles": [
+        "R-CIO"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-05",
+      "from": "ST-AWAITING-INFO",
+      "to": "PREVIOUS",
+      "trigger": "User resumes, or supplementary documents added",
+      "actor_roles": [
+        "R-CPE",
+        "R-CA",
+        "R-MR",
+        "R-CIO",
+        "SYSTEM"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-06",
+      "from": "ST-UNDER-ASSESSMENT",
+      "to": "ST-UNDER-INVESTIGATION",
+      "trigger": "Referral by Senior Claims Manager",
+      "actor_roles": [
+        "R-SCM"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-07",
+      "from": "ST-UNDER-ASSESSMENT",
+      "to": "ST-REPORT-DRAFT",
+      "trigger": "Draft report generated",
+      "actor_roles": [
+        "R-CA"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-08",
+      "from": "ST-UNDER-INVESTIGATION",
+      "to": "ST-REPORT-DRAFT",
+      "trigger": "Draft report generated",
+      "actor_roles": [
+        "R-CIO"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-09",
+      "from": "ST-REPORT-DRAFT",
+      "to": "ST-UNDER-REVIEW",
+      "trigger": "Report submitted",
+      "actor_roles": [
+        "R-CA",
+        "R-CIO"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-10",
+      "from": "ST-UNDER-REVIEW",
+      "to": "ST-RETURNED",
+      "trigger": "Reviewer returns report",
+      "actor_roles": [
+        "R-SCM"
+      ],
+      "reason_required": true
+    },
+    {
+      "id": "TR-11",
+      "from": "ST-RETURNED",
+      "to": "ST-UNDER-REVIEW",
+      "trigger": "Author resubmits",
+      "actor_roles": [
+        "R-CA",
+        "R-CIO"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-12",
+      "from": "ST-UNDER-REVIEW",
+      "to": "ST-REPORT-APPROVED",
+      "trigger": "Approver approves",
+      "actor_roles": [
+        "R-SCM"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-13",
+      "from": "ST-REPORT-APPROVED",
+      "to": "ST-CLOSED",
+      "trigger": "Senior Claims Manager closes",
+      "actor_roles": [
+        "R-SCM"
+      ],
+      "reason_required": false
+    },
+    {
+      "id": "TR-14",
+      "from": "ST-REPORT-APPROVED",
+      "to": "ST-UNDER-ASSESSMENT",
+      "trigger": "Senior Claims Manager reopens with reason",
+      "actor_roles": [
+        "R-SCM"
+      ],
+      "reason_required": true
+    },
+    {
+      "id": "TR-15",
+      "from": "ST-CLOSED",
+      "to": "ST-UNDER-ASSESSMENT",
+      "trigger": "Senior Claims Manager reopens with reason",
+      "actor_roles": [
+        "R-SCM"
+      ],
+      "reason_required": true
+    }
+  ]
+}

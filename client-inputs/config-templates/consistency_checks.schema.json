@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "consistency_checks.schema.json",
+  "title": "Consistency-check catalogue",
+  "description": "Cross-document and financial checks (FR-024, FR-025, FR-032, OQ-20). Every check creates a finding for human disposition (BR-003); none decides the claim (BR-001).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "config_id",
+    "version",
+    "_illustrative",
+    "checks"
+  ],
+  "properties": {
+    "config_id": {
+      "const": "consistency_checks"
+    },
+    "version": {
+      "type": "string",
+      "description": "Client-maintained version, e.g. 0.1"
+    },
+    "_illustrative": {
+      "type": "boolean",
+      "description": "true while the content is a sample, not client-confirmed"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Project IDs this file serves (OQ-, FR-, BR-, IN-)"
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check_id",
+          "name",
+          "category",
+          "fields_compared",
+          "document_type_ids",
+          "matching_rule",
+          "tolerance",
+          "client_confirmed"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "pattern": "^CHK-[0-9]{3}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "identity",
+              "dates",
+              "medical",
+              "financial",
+              "policy"
+            ]
+          },
+          "fields_compared": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "document_type_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "matching_rule": {
+            "enum": [
+              "exact",
+              "normalised_text",
+              "fuzzy_text",
+              "date_equal",
+              "date_within_range",
+              "numeric_equal",
+              "numeric_sum_equals",
+              "day_count_equals"
+            ]
+          },
+          "tolerance": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "e.g. {\"type\":\"absolute_inr\",\"value\":1} or {\"type\":\"similarity\",\"value\":0.9} or {\"type\":\"days\",\"value\":1}"
+          },
+          "finding_text": {
+            "type": "string"
+          },
+          "severity_hint": {
+            "enum": [
+              "info",
+              "review",
+              "significant"
+            ]
+          },
+          "related_fr": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "client_confirmed": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

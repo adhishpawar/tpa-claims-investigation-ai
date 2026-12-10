@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "roles_permissions.schema.json",
+  "title": "Roles and permissions (first wave)",
+  "description": "Permission matrix for first-wave roles (FR-051, BR-004, BR-014), from user_roles_and_responsibilities.md section 3. Scope: Y=all, A=assigned cases, T=team cases, -=none, A-medical=assigned cases, medical items only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "config_id",
+    "version",
+    "_illustrative",
+    "permissions"
+  ],
+  "properties": {
+    "config_id": {
+      "const": "roles_permissions"
+    },
+    "version": {
+      "type": "string",
+      "description": "Client-maintained version, e.g. 0.1"
+    },
+    "_illustrative": {
+      "type": "boolean",
+      "description": "true while the content is a sample, not client-confirmed"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Project IDs this file serves (OQ-, FR-, BR-, IN-)"
+    },
+    "permissions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "function_id",
+          "function",
+          "grants"
+        ],
+        "properties": {
+          "function_id": {
+            "type": "string",
+            "pattern": "^PF-[0-9]{2}$"
+          },
+          "function": {
+            "type": "string"
+          },
+          "related_fr": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "grants": {
+            "type": "object",
+            "additionalProperties": {
+              "enum": [
+                "Y",
+                "A",
+                "T",
+                "-",
+                "A-medical"
+              ]
+            },
+            "description": "role id -> scope"
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "wave"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "R-CPE",
+              "R-CA",
+              "R-MR",
+              "R-CIO",
+              "R-SCM",
+              "R-ADM",
+              "R-AUD"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "wave": {
+            "enum": [
+              "first",
+              "deferred"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

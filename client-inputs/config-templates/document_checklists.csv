@@ -1,0 +1,4 @@
+checklist_id,claim_type,claim_sub_type,insurer,document_type_id,requirement,condition,waivable_by
+CL-REIMB-GENERAL,reimbursement,general,ALL,DT-CLAIM-FORM-A,mandatory,,R-CA
+CL-REIMB-GENERAL,reimbursement,general,ALL,DT-LAB-REPORT,conditional,ILLUSTRATIVE: if tests were done,R-CA
+CL-REIMB-ACCIDENT,reimbursement,accident,ALL,DT-MLC-FIR,mandatory,,R-SCM

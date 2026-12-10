@@ -1,0 +1,3 @@
+document_type_id,field_id,label,data_type,mandatory,personal_data,summary_section,example
+DT-FINAL-BILL,bill_total,Stated bill total,currency_inr,true,false,billing,45000.00
+DT-DISCHARGE-SUMMARY,diagnosis,Final diagnosis,string,true,false,medical,ILLUS-Acute gastroenteritis

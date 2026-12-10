@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "policy_clause_categories.schema.json",
+  "title": "Policy clause categories to surface",
+  "description": "Clause categories the System presents for human determination (FR-031, FR-033, BR-012, OQ-21).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "config_id",
+    "version",
+    "_illustrative",
+    "categories"
+  ],
+  "properties": {
+    "config_id": {
+      "const": "policy_clause_categories"
+    },
+    "version": {
+      "type": "string",
+      "description": "Client-maintained version, e.g. 0.1"
+    },
+    "_illustrative": {
+      "type": "boolean",
+      "description": "true while the content is a sample, not client-confirmed"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Project IDs this file serves (OQ-, FR-, BR-, IN-)"
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "trigger_fields",
+          "date_check",
+          "client_confirmed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^PCC-[0-9]{2}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "trigger_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Canonical extraction fields whose values prompt this category"
+          },
+          "date_check": {
+            "type": "boolean",
+            "description": "true if FR-032 date-window check applies"
+          },
+          "date_window_basis": {
+            "enum": [
+              "first_inception_date",
+              "policy_start_date",
+              null
+            ]
+          },
+          "client_confirmed": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

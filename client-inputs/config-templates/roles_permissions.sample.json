@@ -1,0 +1,326 @@
+{
+  "config_id": "roles_permissions",
+  "version": "0.1-illustrative",
+  "_illustrative": true,
+  "source_refs": [
+    "FR-049",
+    "FR-051",
+    "BR-004",
+    "BR-005",
+    "BR-014",
+    "OQ-06",
+    "OQ-07",
+    "OQ-39",
+    "IN-26"
+  ],
+  "roles": [
+    {
+      "id": "R-CPE",
+      "name": "Claims Processing Executive",
+      "wave": "first"
+    },
+    {
+      "id": "R-CA",
+      "name": "Claims Assessor",
+      "wave": "first"
+    },
+    {
+      "id": "R-MR",
+      "name": "Medical Reviewer",
+      "wave": "first"
+    },
+    {
+      "id": "R-CIO",
+      "name": "Claims Investigation Officer",
+      "wave": "first"
+    },
+    {
+      "id": "R-SCM",
+      "name": "Senior Claims Manager",
+      "wave": "first"
+    },
+    {
+      "id": "R-ADM",
+      "name": "System Administrator",
+      "wave": "deferred"
+    },
+    {
+      "id": "R-AUD",
+      "name": "Auditor",
+      "wave": "deferred"
+    }
+  ],
+  "permissions": [
+    {
+      "function_id": "PF-01",
+      "function": "Create claim case",
+      "related_fr": [
+        "FR-001"
+      ],
+      "grants": {
+        "R-CPE": "Y",
+        "R-CA": "Y",
+        "R-MR": "-",
+        "R-CIO": "-",
+        "R-SCM": "Y"
+      }
+    },
+    {
+      "function_id": "PF-02",
+      "function": "Upload / add documents",
+      "related_fr": [
+        "FR-006",
+        "FR-011"
+      ],
+      "grants": {
+        "R-CPE": "A",
+        "R-CA": "A",
+        "R-MR": "-",
+        "R-CIO": "A",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-03",
+      "function": "Correct document classification",
+      "related_fr": [
+        "FR-008"
+      ],
+      "grants": {
+        "R-CPE": "A",
+        "R-CA": "A",
+        "R-MR": "-",
+        "R-CIO": "A",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-04",
+      "function": "View documents and summary",
+      "related_fr": [
+        "FR-012",
+        "FR-015"
+      ],
+      "grants": {
+        "R-CPE": "A",
+        "R-CA": "A",
+        "R-MR": "A",
+        "R-CIO": "A",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-05",
+      "function": "Confirm / correct extracted values",
+      "related_fr": [
+        "FR-018"
+      ],
+      "grants": {
+        "R-CPE": "A",
+        "R-CA": "A",
+        "R-MR": "A",
+        "R-CIO": "A",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-06",
+      "function": "Waive checklist item",
+      "related_fr": [
+        "FR-023"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "A",
+        "R-MR": "-",
+        "R-CIO": "A",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-07",
+      "function": "Disposition findings",
+      "related_fr": [
+        "FR-027"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "A",
+        "R-MR": "A-medical",
+        "R-CIO": "A",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-08",
+      "function": "Add manual finding",
+      "related_fr": [
+        "FR-028"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "A",
+        "R-MR": "A",
+        "R-CIO": "A",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-09",
+      "function": "Record policy clause determination",
+      "related_fr": [
+        "FR-033"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "A",
+        "R-MR": "-",
+        "R-CIO": "A",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-10",
+      "function": "Create information request",
+      "related_fr": [
+        "FR-035"
+      ],
+      "grants": {
+        "R-CPE": "A",
+        "R-CA": "A",
+        "R-MR": "A",
+        "R-CIO": "A",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-11",
+      "function": "Generate / edit Claim Assessment Note",
+      "related_fr": [
+        "FR-037",
+        "FR-040"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "A",
+        "R-MR": "-",
+        "R-CIO": "-",
+        "R-SCM": "-"
+      }
+    },
+    {
+      "function_id": "PF-12",
+      "function": "Generate / edit Investigation Report",
+      "related_fr": [
+        "FR-038",
+        "FR-040"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "-",
+        "R-MR": "-",
+        "R-CIO": "A",
+        "R-SCM": "-"
+      }
+    },
+    {
+      "function_id": "PF-13",
+      "function": "Submit report for review",
+      "related_fr": [
+        "FR-044"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "A",
+        "R-MR": "-",
+        "R-CIO": "A",
+        "R-SCM": "-"
+      }
+    },
+    {
+      "function_id": "PF-14",
+      "function": "Comment on / return report",
+      "related_fr": [
+        "FR-045"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "-",
+        "R-MR": "A-medical",
+        "R-CIO": "-",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-15",
+      "function": "Approve report",
+      "related_fr": [
+        "FR-046",
+        "FR-047"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "-",
+        "R-MR": "-",
+        "R-CIO": "-",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-16",
+      "function": "Export approved report",
+      "related_fr": [
+        "FR-043"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "A",
+        "R-MR": "-",
+        "R-CIO": "A",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-17",
+      "function": "Assign / reassign / refer case",
+      "related_fr": [
+        "FR-004"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "-",
+        "R-MR": "-",
+        "R-CIO": "-",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-18",
+      "function": "Close / reopen case",
+      "related_fr": [
+        "FR-058"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "-",
+        "R-MR": "-",
+        "R-CIO": "-",
+        "R-SCM": "T"
+      }
+    },
+    {
+      "function_id": "PF-19",
+      "function": "View operational metrics",
+      "related_fr": [
+        "FR-055"
+      ],
+      "grants": {
+        "R-CPE": "-",
+        "R-CA": "-",
+        "R-MR": "-",
+        "R-CIO": "-",
+        "R-SCM": "T"
+      }
+    }
+  ]
+}

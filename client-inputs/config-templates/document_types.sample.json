@@ -1,0 +1,409 @@
+{
+  "config_id": "document_types",
+  "version": "0.1-illustrative",
+  "_illustrative": true,
+  "source_refs": [
+    "FR-008",
+    "BR-008",
+    "OQ-18",
+    "IN-22"
+  ],
+  "document_types": [
+    {
+      "id": "DT-POL-SCHEDULE",
+      "name": "Policy schedule / certificate of insurance",
+      "group_id": "G1",
+      "group_name": "Policy & membership",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-POL-WORDING",
+      "name": "Policy wording",
+      "group_id": "G1",
+      "group_name": "Policy & membership",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": false,
+      "is_reference_library": true
+    },
+    {
+      "id": "DT-POL-ENDORSE",
+      "name": "Endorsement",
+      "group_id": "G1",
+      "group_name": "Policy & membership",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": false,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-ECARD",
+      "name": "Member e-card (TPA ID)",
+      "group_id": "G1",
+      "group_name": "Policy & membership",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-PREV-POLICY",
+      "name": "Previous policy copy (portability / continuity)",
+      "group_id": "G1",
+      "group_name": "Policy & membership",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-INTIMATION",
+      "name": "Claim intimation",
+      "group_id": "G2",
+      "group_name": "Intimation & claim forms",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-PREAUTH",
+      "name": "Pre-authorisation request (cashless)",
+      "group_id": "G2",
+      "group_name": "Intimation & claim forms",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-CLAIM-FORM-A",
+      "name": "Claim form Part A - insured / claimant",
+      "group_id": "G2",
+      "group_name": "Intimation & claim forms",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-CLAIM-FORM-B",
+      "name": "Claim form Part B - hospital",
+      "group_id": "G2",
+      "group_name": "Intimation & claim forms",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-DELAY-LETTER",
+      "name": "Delay-condonation / clarification letter",
+      "group_id": "G2",
+      "group_name": "Intimation & claim forms",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-PHOTO-ID",
+      "name": "Photo ID of patient",
+      "group_id": "G3",
+      "group_name": "Identity, KYC & payment",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-AADHAAR",
+      "name": "Aadhaar of patient",
+      "group_id": "G3",
+      "group_name": "Identity, KYC & payment",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-KYC",
+      "name": "KYC of patient / insured",
+      "group_id": "G3",
+      "group_name": "Identity, KYC & payment",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-CANCELLED-CHEQUE",
+      "name": "Cancelled cheque (beneficiary name, IFSC)",
+      "group_id": "G3",
+      "group_name": "Identity, KYC & payment",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-DISCHARGE-SUMMARY",
+      "name": "Discharge / transfer / death summary",
+      "group_id": "G4",
+      "group_name": "Hospital / medical records",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-ICP",
+      "name": "Indoor case papers",
+      "group_id": "G4",
+      "group_name": "Hospital / medical records",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-OT-NOTES",
+      "name": "Operation theatre / anaesthesia notes",
+      "group_id": "G4",
+      "group_name": "Hospital / medical records",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-DOCTOR-CERT",
+      "name": "Treating doctor certificate / referral slip",
+      "group_id": "G4",
+      "group_name": "Hospital / medical records",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-FIRST-CONSULT",
+      "name": "First consultation papers",
+      "group_id": "G4",
+      "group_name": "Hospital / medical records",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-HOSP-REG-CERT",
+      "name": "Hospital registration certificate",
+      "group_id": "G4",
+      "group_name": "Hospital / medical records",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-LAB-REPORT",
+      "name": "Lab / blood / histopathology report",
+      "group_id": "G5",
+      "group_name": "Diagnostic (investigation) reports",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-IMAGING-REPORT",
+      "name": "ECG / USG / X-ray / CT / MRI report",
+      "group_id": "G5",
+      "group_name": "Diagnostic (investigation) reports",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-IMAGING-MEDIA",
+      "name": "Imaging films, ECG strips, CDs",
+      "group_id": "G5",
+      "group_name": "Diagnostic (investigation) reports",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-FINAL-BILL",
+      "name": "Final hospital bill with break-up",
+      "group_id": "G6",
+      "group_name": "Financial",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-PAYMENT-RECEIPT",
+      "name": "Payment receipt",
+      "group_id": "G6",
+      "group_name": "Financial",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-PHARMACY-BILL",
+      "name": "Pharmacy bill",
+      "group_id": "G6",
+      "group_name": "Financial",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-PRESCRIPTION",
+      "name": "Prescription",
+      "group_id": "G6",
+      "group_name": "Financial",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-PREPOST-BILL",
+      "name": "Pre- / post-hospitalisation bill",
+      "group_id": "G6",
+      "group_name": "Financial",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-IMPLANT-INVOICE",
+      "name": "Implant sticker / invoice",
+      "group_id": "G6",
+      "group_name": "Financial",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-MLC-FIR",
+      "name": "MLC / FIR (accident)",
+      "group_id": "G7",
+      "group_name": "Claim-type-specific",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-DEATH-CERT",
+      "name": "Death certificate",
+      "group_id": "G7",
+      "group_name": "Claim-type-specific",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-POST-MORTEM",
+      "name": "Post-mortem report",
+      "group_id": "G7",
+      "group_name": "Claim-type-specific",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-QUERY-LETTER",
+      "name": "Deficiency / query letter or reply",
+      "group_id": "G8",
+      "group_name": "Correspondence",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-STATEMENT",
+      "name": "Signed statement obtained during investigation",
+      "group_id": "G9",
+      "group_name": "Evidence gathered in investigation",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-SITE-PHOTO",
+      "name": "Photograph taken during verification",
+      "group_id": "G9",
+      "group_name": "Evidence gathered in investigation",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    },
+    {
+      "id": "DT-REGISTER-EXTRACT",
+      "name": "Register extract (hospital / pharmacy / lab)",
+      "group_id": "G9",
+      "group_name": "Evidence gathered in investigation",
+      "client_names": [
+        "ILLUSTRATIVE - client to supply"
+      ],
+      "contains_personal_data": true,
+      "is_reference_library": false
+    }
+  ]
+}

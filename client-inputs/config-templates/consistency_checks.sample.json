@@ -1,0 +1,246 @@
+{
+  "config_id": "consistency_checks",
+  "version": "0.1-illustrative",
+  "_illustrative": true,
+  "source_refs": [
+    "FR-024",
+    "FR-025",
+    "FR-032",
+    "OQ-20",
+    "IN-24",
+    "business_rules.md s9"
+  ],
+  "checks": [
+    {
+      "check_id": "CHK-001",
+      "name": "Patient name consistent",
+      "category": "identity",
+      "fields_compared": [
+        "patient_name"
+      ],
+      "document_type_ids": [
+        "DT-CLAIM-FORM-A",
+        "DT-DISCHARGE-SUMMARY",
+        "DT-FINAL-BILL"
+      ],
+      "matching_rule": "fuzzy_text",
+      "tolerance": {
+        "type": "similarity",
+        "value": 0.9
+      },
+      "finding_text": "Patient name differs across documents",
+      "severity_hint": "review",
+      "related_fr": [
+        "FR-024"
+      ],
+      "client_confirmed": false
+    },
+    {
+      "check_id": "CHK-002",
+      "name": "Patient age / gender consistent",
+      "category": "identity",
+      "fields_compared": [
+        "patient_age",
+        "patient_gender"
+      ],
+      "document_type_ids": [
+        "DT-CLAIM-FORM-A",
+        "DT-DISCHARGE-SUMMARY"
+      ],
+      "matching_rule": "exact",
+      "tolerance": null,
+      "finding_text": "Age or gender differs",
+      "severity_hint": "review",
+      "related_fr": [
+        "FR-024"
+      ],
+      "client_confirmed": false
+    },
+    {
+      "check_id": "CHK-003",
+      "name": "Policy number consistent",
+      "category": "identity",
+      "fields_compared": [
+        "policy_number"
+      ],
+      "document_type_ids": [
+        "DT-CLAIM-FORM-A",
+        "DT-POL-SCHEDULE"
+      ],
+      "matching_rule": "normalised_text",
+      "tolerance": null,
+      "finding_text": "Policy number differs",
+      "severity_hint": "review",
+      "related_fr": [
+        "FR-024"
+      ],
+      "client_confirmed": false
+    },
+    {
+      "check_id": "CHK-004",
+      "name": "Hospital name consistent",
+      "category": "identity",
+      "fields_compared": [
+        "hospital_name"
+      ],
+      "document_type_ids": [
+        "DT-CLAIM-FORM-A",
+        "DT-DISCHARGE-SUMMARY",
+        "DT-FINAL-BILL"
+      ],
+      "matching_rule": "fuzzy_text",
+      "tolerance": {
+        "type": "similarity",
+        "value": 0.85
+      },
+      "finding_text": "Hospital name differs",
+      "severity_hint": "review",
+      "related_fr": [
+        "FR-024"
+      ],
+      "client_confirmed": false
+    },
+    {
+      "check_id": "CHK-005",
+      "name": "Admission / discharge dates consistent",
+      "category": "dates",
+      "fields_compared": [
+        "admission_date",
+        "discharge_date"
+      ],
+      "document_type_ids": [
+        "DT-CLAIM-FORM-A",
+        "DT-DISCHARGE-SUMMARY",
+        "DT-FINAL-BILL"
+      ],
+      "matching_rule": "date_equal",
+      "tolerance": {
+        "type": "days",
+        "value": 0
+      },
+      "finding_text": "Admission or discharge date differs",
+      "severity_hint": "review",
+      "related_fr": [
+        "FR-024"
+      ],
+      "client_confirmed": false
+    },
+    {
+      "check_id": "CHK-006",
+      "name": "Length of stay vs days billed",
+      "category": "dates",
+      "fields_compared": [
+        "days_billed",
+        "admission_date",
+        "discharge_date"
+      ],
+      "document_type_ids": [
+        "DT-FINAL-BILL",
+        "DT-DISCHARGE-SUMMARY"
+      ],
+      "matching_rule": "day_count_equals",
+      "tolerance": {
+        "type": "days",
+        "value": 1
+      },
+      "finding_text": "Days billed differ from stay duration",
+      "severity_hint": "review",
+      "related_fr": [
+        "FR-024"
+      ],
+      "client_confirmed": false
+    },
+    {
+      "check_id": "CHK-007",
+      "name": "Diagnosis consistent",
+      "category": "medical",
+      "fields_compared": [
+        "diagnosis"
+      ],
+      "document_type_ids": [
+        "DT-CLAIM-FORM-A",
+        "DT-DISCHARGE-SUMMARY"
+      ],
+      "matching_rule": "fuzzy_text",
+      "tolerance": {
+        "type": "similarity",
+        "value": 0.8
+      },
+      "finding_text": "Diagnosis differs",
+      "severity_hint": "review",
+      "related_fr": [
+        "FR-024"
+      ],
+      "client_confirmed": false
+    },
+    {
+      "check_id": "CHK-008",
+      "name": "Bill arithmetic",
+      "category": "financial",
+      "fields_compared": [
+        "line_items",
+        "bill_total"
+      ],
+      "document_type_ids": [
+        "DT-FINAL-BILL"
+      ],
+      "matching_rule": "numeric_sum_equals",
+      "tolerance": {
+        "type": "absolute_inr",
+        "value": 1
+      },
+      "finding_text": "Sum of line items differs from bill total",
+      "severity_hint": "review",
+      "related_fr": [
+        "FR-025"
+      ],
+      "client_confirmed": false
+    },
+    {
+      "check_id": "CHK-009",
+      "name": "Claimed amount vs bill total",
+      "category": "financial",
+      "fields_compared": [
+        "claimed_amount",
+        "bill_total"
+      ],
+      "document_type_ids": [
+        "DT-CLAIM-FORM-A",
+        "DT-FINAL-BILL"
+      ],
+      "matching_rule": "numeric_equal",
+      "tolerance": {
+        "type": "absolute_inr",
+        "value": 1
+      },
+      "finding_text": "Claimed amount differs from bill total",
+      "severity_hint": "review",
+      "related_fr": [
+        "FR-025"
+      ],
+      "client_confirmed": false
+    },
+    {
+      "check_id": "CHK-010",
+      "name": "Admission within policy period",
+      "category": "policy",
+      "fields_compared": [
+        "admission_date",
+        "policy_start_date",
+        "policy_end_date"
+      ],
+      "document_type_ids": [
+        "DT-DISCHARGE-SUMMARY",
+        "DT-POL-SCHEDULE"
+      ],
+      "matching_rule": "date_within_range",
+      "tolerance": null,
+      "finding_text": "Admission date outside policy period",
+      "severity_hint": "review",
+      "related_fr": [
+        "FR-032"
+      ],
+      "client_confirmed": false
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "document_checklists.schema.json",
+  "title": "Required-document checklists",
+  "description": "Required documents per claim type and, where different, per insurer (BR-008, FR-021, OQ-18).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "config_id",
+    "version",
+    "_illustrative",
+    "checklists"
+  ],
+  "properties": {
+    "config_id": {
+      "const": "document_checklists"
+    },
+    "version": {
+      "type": "string",
+      "description": "Client-maintained version, e.g. 0.1"
+    },
+    "_illustrative": {
+      "type": "boolean",
+      "description": "true while the content is a sample, not client-confirmed"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Project IDs this file serves (OQ-, FR-, BR-, IN-)"
+    },
+    "checklists": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "claim_type",
+          "claim_sub_type",
+          "insurer",
+          "items"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^CL-[A-Z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "claim_type": {
+            "enum": [
+              "cashless",
+              "reimbursement",
+              "any"
+            ]
+          },
+          "claim_sub_type": {
+            "type": "string",
+            "description": "e.g. accident, death, maternity, day care; 'general' if none"
+          },
+          "insurer": {
+            "type": "string",
+            "description": "'ALL' or the insurer name"
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "document_type_id",
+                "requirement"
+              ],
+              "properties": {
+                "document_type_id": {
+                  "type": "string"
+                },
+                "requirement": {
+                  "enum": [
+                    "mandatory",
+                    "conditional",
+                    "optional"
+                  ]
+                },
+                "condition": {
+                  "type": "string"
+                },
+                "waivable_by": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "R-CPE",
+                      "R-CA",
+                      "R-MR",
+                      "R-CIO",
+                      "R-SCM",
+                      "R-ADM",
+                      "R-AUD"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

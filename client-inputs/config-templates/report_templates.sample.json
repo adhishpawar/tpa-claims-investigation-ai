@@ -1,0 +1,243 @@
+{
+  "config_id": "report_templates",
+  "version": "0.1-illustrative",
+  "_illustrative": true,
+  "source_refs": [
+    "FR-037",
+    "FR-038",
+    "FR-039",
+    "FR-041",
+    "OQ-25",
+    "OQ-27",
+    "IN-25"
+  ],
+  "templates": [
+    {
+      "id": "TPL-IR-GENERIC",
+      "report_type": "OUT-08 Investigation Report",
+      "author_role": "R-CIO",
+      "source_file": "templates/Investigation_Report_Template.docx",
+      "template_status": "Team sample, not client-confirmed",
+      "sections": [
+        {
+          "section_no": 0,
+          "title": "Report Header",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "case header",
+            "referral record"
+          ]
+        },
+        {
+          "section_no": 1,
+          "title": "Investigation Mandate",
+          "authoring": "ai_assisted",
+          "data_sources": [
+            "referral record",
+            "findings"
+          ],
+          "notes": "System proposes points from open findings; referrer/CIO confirm"
+        },
+        {
+          "section_no": 2,
+          "title": "Claim Snapshot",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "consolidated summary"
+          ]
+        },
+        {
+          "section_no": 3,
+          "title": "Documents Reviewed",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "case documents"
+          ],
+          "notes": "Authenticity remark is human-only"
+        },
+        {
+          "section_no": 4,
+          "title": "Verification Activities",
+          "authoring": "ai_assisted",
+          "data_sources": [
+            "CIO activity log"
+          ]
+        },
+        {
+          "section_no": 5,
+          "title": "Point-wise Findings",
+          "authoring": "ai_assisted",
+          "data_sources": [
+            "mandate points",
+            "findings",
+            "evidence"
+          ],
+          "notes": "Evidence arranged by System; Verified/Not verified status set by CIO"
+        },
+        {
+          "section_no": 6,
+          "title": "Discrepancies Summary",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "dispositioned findings"
+          ],
+          "notes": "Significance column human-only"
+        },
+        {
+          "section_no": 7,
+          "title": "Statements Obtained",
+          "authoring": "ai_assisted",
+          "data_sources": [
+            "DT-STATEMENT documents"
+          ]
+        },
+        {
+          "section_no": 8,
+          "title": "Type-Specific Verification",
+          "authoring": "ai_assisted",
+          "data_sources": [
+            "investigation type I1-I10"
+          ]
+        },
+        {
+          "section_no": 9,
+          "title": "Investigator's Observations",
+          "authoring": "human_only",
+          "data_sources": []
+        },
+        {
+          "section_no": 10,
+          "title": "Conclusion of Investigation",
+          "authoring": "human_only",
+          "data_sources": [],
+          "notes": "Facts established; not a claim decision (BR-001)"
+        },
+        {
+          "section_no": 11,
+          "title": "Attachments",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "G9 evidence documents"
+          ]
+        },
+        {
+          "section_no": 12,
+          "title": "Declaration and Sign-off",
+          "authoring": "workflow",
+          "data_sources": [
+            "review history"
+          ],
+          "contributor_roles": [
+            "R-SCM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TPL-CAN-GENERIC",
+      "report_type": "OUT-07 Claim Assessment Note",
+      "author_role": "R-CA",
+      "source_file": "none yet - outline from research/investigation_report_survey.md section 7",
+      "template_status": "Proposed outline, not client-confirmed",
+      "sections": [
+        {
+          "section_no": 0,
+          "title": "Header",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "case header"
+          ]
+        },
+        {
+          "section_no": 1,
+          "title": "Claim Summary",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "consolidated summary"
+          ]
+        },
+        {
+          "section_no": 2,
+          "title": "Document Completeness",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "checklist result",
+            "waivers"
+          ]
+        },
+        {
+          "section_no": 3,
+          "title": "Medical Summary & Medical Opinion",
+          "authoring": "ai_assisted",
+          "data_sources": [
+            "medical findings"
+          ],
+          "contributor_roles": [
+            "R-MR"
+          ],
+          "notes": "Medical opinion text written by R-MR"
+        },
+        {
+          "section_no": 4,
+          "title": "Billing Summary",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "bill line items",
+            "financial findings"
+          ]
+        },
+        {
+          "section_no": 5,
+          "title": "Policy Conditions Reviewed",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "clause determinations"
+          ],
+          "notes": "Determinations are recorded by people (BR-012)"
+        },
+        {
+          "section_no": 6,
+          "title": "Findings & Dispositions",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "dispositioned findings"
+          ]
+        },
+        {
+          "section_no": 7,
+          "title": "Investigation Reference",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "approved Investigation Reports"
+          ]
+        },
+        {
+          "section_no": 8,
+          "title": "Open Information Requests",
+          "authoring": "ai_draftable",
+          "data_sources": [
+            "information request register"
+          ]
+        },
+        {
+          "section_no": 9,
+          "title": "Assessor's Observations and Recommendation",
+          "authoring": "human_only",
+          "data_sources": [],
+          "notes": "System drafts nothing here (FR-041, OQ-10)"
+        },
+        {
+          "section_no": 10,
+          "title": "Sign-off",
+          "authoring": "workflow",
+          "data_sources": [
+            "review history"
+          ],
+          "contributor_roles": [
+            "R-SCM"
+          ]
+        }
+      ]
+    }
+  ]
+}

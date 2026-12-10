@@ -1,0 +1,113 @@
+{
+  "config_id": "policy_clause_categories",
+  "version": "0.1-illustrative",
+  "_illustrative": true,
+  "source_refs": [
+    "FR-031",
+    "FR-032",
+    "FR-033",
+    "BR-012",
+    "OQ-21",
+    "OQ-22"
+  ],
+  "categories": [
+    {
+      "id": "PCC-01",
+      "name": "Initial waiting period",
+      "description": "ILLUSTRATIVE",
+      "trigger_fields": [
+        "admission_date"
+      ],
+      "date_check": true,
+      "client_confirmed": false,
+      "date_window_basis": "policy_start_date"
+    },
+    {
+      "id": "PCC-02",
+      "name": "Specific-disease waiting period",
+      "description": "ILLUSTRATIVE",
+      "trigger_fields": [
+        "diagnosis",
+        "admission_date"
+      ],
+      "date_check": true,
+      "client_confirmed": false,
+      "date_window_basis": "first_inception_date"
+    },
+    {
+      "id": "PCC-03",
+      "name": "Pre-existing disease",
+      "description": "ILLUSTRATIVE",
+      "trigger_fields": [
+        "diagnosis",
+        "admission_date"
+      ],
+      "date_check": true,
+      "client_confirmed": false,
+      "date_window_basis": "first_inception_date"
+    },
+    {
+      "id": "PCC-04",
+      "name": "Permanent exclusions",
+      "description": "ILLUSTRATIVE",
+      "trigger_fields": [
+        "diagnosis",
+        "procedure"
+      ],
+      "date_check": false,
+      "client_confirmed": false
+    },
+    {
+      "id": "PCC-05",
+      "name": "Room-rent limit / proportionate deduction",
+      "description": "ILLUSTRATIVE",
+      "trigger_fields": [
+        "line_items"
+      ],
+      "date_check": false,
+      "client_confirmed": false
+    },
+    {
+      "id": "PCC-06",
+      "name": "Sub-limits (disease / procedure)",
+      "description": "ILLUSTRATIVE",
+      "trigger_fields": [
+        "diagnosis",
+        "procedure"
+      ],
+      "date_check": false,
+      "client_confirmed": false
+    },
+    {
+      "id": "PCC-07",
+      "name": "Co-payment",
+      "description": "ILLUSTRATIVE",
+      "trigger_fields": [
+        "patient_age"
+      ],
+      "date_check": false,
+      "client_confirmed": false
+    },
+    {
+      "id": "PCC-08",
+      "name": "Non-payable items",
+      "description": "ILLUSTRATIVE",
+      "trigger_fields": [
+        "line_items"
+      ],
+      "date_check": false,
+      "client_confirmed": false
+    },
+    {
+      "id": "PCC-09",
+      "name": "Claim intimation / submission timelines",
+      "description": "ILLUSTRATIVE",
+      "trigger_fields": [
+        "admission_date",
+        "discharge_date"
+      ],
+      "date_check": false,
+      "client_confirmed": false
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "config_id": "document_checklists",
+  "version": "0.1-illustrative",
+  "_illustrative": true,
+  "source_refs": [
+    "BR-008",
+    "BR-009",
+    "FR-021",
+    "FR-023",
+    "OQ-18",
+    "OQ-24",
+    "IN-22"
+  ],
+  "checklists": [
+    {
+      "id": "CL-REIMB-GENERAL",
+      "name": "ILLUSTRATIVE Reimbursement - general",
+      "claim_type": "reimbursement",
+      "claim_sub_type": "general",
+      "insurer": "ALL",
+      "items": [
+        {
+          "document_type_id": "DT-CLAIM-FORM-A",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-CLAIM-FORM-B",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-DISCHARGE-SUMMARY",
+          "requirement": "mandatory",
+          "waivable_by": []
+        },
+        {
+          "document_type_id": "DT-FINAL-BILL",
+          "requirement": "mandatory",
+          "waivable_by": []
+        },
+        {
+          "document_type_id": "DT-PAYMENT-RECEIPT",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-LAB-REPORT",
+          "requirement": "conditional",
+          "waivable_by": [
+            "R-CA"
+          ],
+          "condition": "ILLUSTRATIVE: if tests were done"
+        },
+        {
+          "document_type_id": "DT-PHARMACY-BILL",
+          "requirement": "conditional",
+          "waivable_by": [
+            "R-CA"
+          ],
+          "condition": "ILLUSTRATIVE: if medicines billed separately"
+        },
+        {
+          "document_type_id": "DT-PHOTO-ID",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-KYC",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-CANCELLED-CHEQUE",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-ICP",
+          "requirement": "optional",
+          "waivable_by": [
+            "R-CA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CL-REIMB-ACCIDENT",
+      "name": "ILLUSTRATIVE Reimbursement - accident",
+      "claim_type": "reimbursement",
+      "claim_sub_type": "accident",
+      "insurer": "ALL",
+      "items": [
+        {
+          "document_type_id": "DT-CLAIM-FORM-A",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-CLAIM-FORM-B",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-DISCHARGE-SUMMARY",
+          "requirement": "mandatory",
+          "waivable_by": []
+        },
+        {
+          "document_type_id": "DT-FINAL-BILL",
+          "requirement": "mandatory",
+          "waivable_by": []
+        },
+        {
+          "document_type_id": "DT-PAYMENT-RECEIPT",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-LAB-REPORT",
+          "requirement": "conditional",
+          "waivable_by": [
+            "R-CA"
+          ],
+          "condition": "ILLUSTRATIVE: if tests were done"
+        },
+        {
+          "document_type_id": "DT-PHARMACY-BILL",
+          "requirement": "conditional",
+          "waivable_by": [
+            "R-CA"
+          ],
+          "condition": "ILLUSTRATIVE: if medicines billed separately"
+        },
+        {
+          "document_type_id": "DT-PHOTO-ID",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-KYC",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-CANCELLED-CHEQUE",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-ICP",
+          "requirement": "optional",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-MLC-FIR",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-SCM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CL-CASHLESS-GENERAL",
+      "name": "ILLUSTRATIVE Cashless - general",
+      "claim_type": "cashless",
+      "claim_sub_type": "general",
+      "insurer": "ALL",
+      "items": [
+        {
+          "document_type_id": "DT-PREAUTH",
+          "requirement": "mandatory",
+          "waivable_by": []
+        },
+        {
+          "document_type_id": "DT-ECARD",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-PHOTO-ID",
+          "requirement": "mandatory",
+          "waivable_by": [
+            "R-CA"
+          ]
+        },
+        {
+          "document_type_id": "DT-DISCHARGE-SUMMARY",
+          "requirement": "mandatory",
+          "waivable_by": []
+        },
+        {
+          "document_type_id": "DT-FINAL-BILL",
+          "requirement": "mandatory",
+          "waivable_by": []
+        }
+      ]
+    }
+  ]
+}
