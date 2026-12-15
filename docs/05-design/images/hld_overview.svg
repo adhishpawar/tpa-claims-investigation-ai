@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 585" width="970" height="585" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker>
+  </defs>
+  <rect width="970" height="585" fill="#ffffff"/>
+  <text x="20" y="26" font-size="17" font-weight="700" fill="#111827">High-level design: AI-assisted claims investigation (HLD v0.1)</text>
+
+  <!-- Ask-the-case direct path -->
+  <path d="M292,105 V52 H955 V217 H928" fill="none" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="300" y="46" font-size="10" fill="#6d28d9">Ask-the-case (F2): the only direct, streamed AI call</text>
+
+  <!-- Users -->
+  <rect x="20" y="70" width="160" height="330" rx="10" fill="#fafafa" stroke="#9ca3af"/>
+  <text x="32" y="92" font-size="12" font-weight="700" fill="#111827">Users</text>
+  <g font-size="10.5" fill="#374151">
+    <rect x="32" y="102" width="136" height="26" rx="5" fill="#fff" stroke="#d1d5db"/><text x="40" y="119">R-CPE  claim processing</text>
+    <rect x="32" y="134" width="136" height="26" rx="5" fill="#fff" stroke="#d1d5db"/><text x="40" y="151">R-CA  claims assessor</text>
+    <rect x="32" y="166" width="136" height="26" rx="5" fill="#fff" stroke="#d1d5db"/><text x="40" y="183">R-MR  medical reviewer</text>
+    <rect x="32" y="198" width="136" height="26" rx="5" fill="#fff" stroke="#d1d5db"/><text x="40" y="215">R-CIO  field investigator</text>
+    <rect x="32" y="230" width="136" height="26" rx="5" fill="#fff" stroke="#d1d5db"/><text x="40" y="247">R-SCM  senior manager</text>
+  </g>
+  <rect x="32" y="290" width="136" height="90" rx="6" fill="#e5e7eb" stroke="#9ca3af"/>
+  <text x="100" y="318" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">Web UI</text>
+  <text x="100" y="336" font-size="10" fill="#374151" text-anchor="middle">27 screens</text>
+  <text x="100" y="351" font-size="10" fill="#374151" text-anchor="middle">desktop browser</text>
+  <text x="100" y="366" font-size="10" fill="#374151" text-anchor="middle">+ mobile upload</text>
+  <line x1="180" y1="235" x2="200" y2="235" stroke="#4b5563" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Backend -->
+  <rect x="200" y="70" width="360" height="330" rx="10" fill="#fafafa" stroke="#9ca3af"/>
+  <text x="212" y="92" font-size="12" font-weight="700" fill="#111827">Backend: system of record</text>
+  <g stroke="#9ca3af" fill="#f3f4f6">
+    <rect x="210" y="105" width="165" height="50" rx="6"/><rect x="385" y="105" width="165" height="50" rx="6"/>
+    <rect x="210" y="165" width="165" height="50" rx="6"/><rect x="385" y="165" width="165" height="50" rx="6"/>
+    <rect x="210" y="225" width="165" height="50" rx="6"/><rect x="385" y="225" width="165" height="50" rx="6"/>
+    <rect x="210" y="285" width="165" height="50" rx="6"/><rect x="385" y="285" width="165" height="50" rx="6"/>
+  </g>
+  <g font-size="11.5" font-weight="700" fill="#111827">
+    <text x="220" y="125">API and access check</text><text x="395" y="125">Case and workflow</text>
+    <text x="220" y="185">Document service</text><text x="395" y="185">Findings service</text>
+    <text x="220" y="245">Report service</text><text x="395" y="245">Export service</text>
+    <text x="220" y="305">Audit trail</text><text x="395" y="305">Configuration</text>
+  </g>
+  <g font-size="9.5" fill="#4b5563">
+    <text x="220" y="141">accounts, roles, case access</text><text x="395" y="141">statuses, assign, reopen</text>
+    <text x="220" y="201">tags, flags, waivers</text><text x="395" y="201">proposals to confirmed</text>
+    <text x="220" y="261">IR + Assessment Note</text><text x="395" y="261">DOCX + locked PDF</text>
+    <text x="220" y="321">human actions + AI steps</text><text x="395" y="321">checklists, limits</text>
+  </g>
+  <rect x="210" y="345" width="340" height="45" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="220" y="364" font-size="11.5" font-weight="700" fill="#92400e">Job orchestrator</text>
+  <text x="220" y="380" font-size="9.5" fill="#92400e">queue, retries, per-case limits, live status</text>
+
+  <!-- arrows backend <-> AI -->
+  <line x1="560" y1="330" x2="640" y2="330" stroke="#4b5563" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="568" y="322" font-size="9.5" fill="#374151">jobs</text>
+  <line x1="640" y1="360" x2="560" y2="360" stroke="#4b5563" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="566" y="374" font-size="9" fill="#374151">proposals</text>
+
+  <!-- AI service -->
+  <rect x="640" y="70" width="310" height="330" rx="10" fill="#fafafa" stroke="#9ca3af"/>
+  <text x="652" y="92" font-size="12" font-weight="700" fill="#111827">AI service (reads the case, never writes to it)</text>
+  <rect x="652" y="105" width="286" height="65" rx="6" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="662" y="125" font-size="11.5" font-weight="700" fill="#0369a1">Preparation workers: OTHER AI</text>
+  <text x="662" y="142" font-size="9.5" fill="#0c4a6e">F5 read scans, check tags, extract fields, index</text>
+  <text x="662" y="157" font-size="9.5" fill="#0c4a6e">F7 claim summary</text>
+  <rect x="652" y="180" width="286" height="75" rx="6" fill="#f3e8ff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="662" y="200" font-size="11.5" font-weight="700" fill="#6d28d9">Agent runtime: AGENTIC RAG</text>
+  <text x="662" y="217" font-size="9.5" fill="#4c1d95">F1 policy checks  F2 ask-the-case</text>
+  <text x="662" y="232" font-size="9.5" fill="#4c1d95">F3 verification points  F4 evidence mapping</text>
+  <text x="662" y="247" font-size="9.5" fill="#4c1d95">read-only tools, ReAct loop, step cap</text>
+  <rect x="652" y="265" width="286" height="65" rx="6" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="662" y="285" font-size="11.5" font-weight="700" fill="#0369a1">Generation: OTHER AI</text>
+  <text x="662" y="302" font-size="9.5" fill="#0c4a6e">F6 request letter</text>
+  <text x="662" y="317" font-size="9.5" fill="#0c4a6e">F8 report drafting, from confirmed findings only</text>
+  <rect x="652" y="340" width="286" height="50" rx="6" fill="#e5e7eb" stroke="#9ca3af"/>
+  <text x="662" y="360" font-size="11.5" font-weight="700" fill="#111827">Model interface</text>
+  <text x="662" y="376" font-size="9.5" fill="#4b5563">swappable hosted models, versions recorded</text>
+
+  <!-- Stores -->
+  <rect x="200" y="430" width="750" height="92" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="212" y="450" font-size="12" font-weight="700" fill="#92400e">Stores (India region)</text>
+  <g fill="#fef3c7" stroke="#f59e0b">
+    <rect x="212" y="460" width="170" height="52" rx="6"/><rect x="397" y="460" width="170" height="52" rx="6"/>
+    <rect x="582" y="460" width="170" height="52" rx="6"/><rect x="767" y="460" width="170" height="52" rx="6"/>
+  </g>
+  <g font-size="11" font-weight="700" fill="#92400e">
+    <text x="222" y="481">Case database</text><text x="407" y="481">Document storage</text>
+    <text x="592" y="481">Per-case search indexes</text><text x="777" y="481">Shared reference index</text>
+  </g>
+  <g font-size="9.5" fill="#92400e">
+    <text x="222" y="497">cases, findings, audit</text><text x="407" y="497">uploads, exports</text>
+    <text x="592" y="497">one case only per agent</text><text x="777" y="497">policy wordings, checklists</text>
+  </g>
+  <line x1="380" y1="400" x2="380" y2="430" stroke="#4b5563" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="790" y1="400" x2="790" y2="430" stroke="#4b5563" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Legend -->
+  <g font-size="10.5" fill="#374151">
+    <rect x="20" y="545" width="14" height="14" fill="#f3e8ff" stroke="#8b5cf6"/><text x="40" y="557">Agentic RAG: searches and reasons, cites pages</text>
+    <rect x="330" y="545" width="14" height="14" fill="#e0f2fe" stroke="#38bdf8"/><text x="350" y="557">Other AI: single step</text>
+    <rect x="490" y="545" width="14" height="14" fill="#f3f4f6" stroke="#9ca3af"/><text x="510" y="557">Backend module</text>
+    <text x="620" y="557">People confirm every AI output. The system never decides a claim.</text>
+  </g>
+</svg>
