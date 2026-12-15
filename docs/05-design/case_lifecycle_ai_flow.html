@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One case, start to end: who does what, where AI acts</title>
+<style>
+  :root{--rag:#6d28d9;--ragbg:#f3e8ff;--oai:#0369a1;--oaibg:#e0f2fe;--hum:#374151;--humbg:#f3f4f6;--gate:#b45309;--gatebg:#fef3c7;--line:#d1d5db}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:#111827;background:#fff}
+  header{padding:20px 28px 8px}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:#4b5563;margin:0}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 28px;font-size:12px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+  .wrap{overflow-x:auto;padding:8px 28px 4px}
+  .grid{display:grid;grid-template-columns:130px repeat(12,150px);gap:0;min-width:1930px}
+  .hd{font-size:11px;font-weight:600;color:#374151;padding:6px 6px;border-bottom:2px solid #9ca3af;cursor:pointer}
+  .hd b{display:block;font-size:12px;color:#111827}
+  .hd.on{background:#eef2ff}
+  .lane{font-weight:600;font-size:12px;padding:10px 8px;border-bottom:1px solid var(--line);background:#fafafa;position:sticky;left:0;z-index:2}
+  .lane small{display:block;font-weight:400;color:#6b7280}
+  .cell{border-bottom:1px solid var(--line);border-left:1px dashed #eee;padding:6px 5px;min-height:74px}
+  .cell.on{background:#f8faff}
+  .box{border-radius:6px;padding:5px 7px;font-size:11.5px;margin-bottom:4px;border:1px solid}
+  .box .s{font-size:10px;opacity:.8;display:block}
+  .h{background:var(--humbg);border-color:#d1d5db;color:var(--hum)}
+  .r{background:var(--ragbg);border-color:#c4b5fd;color:var(--rag);font-weight:600}
+  .o{background:var(--oaibg);border-color:#7dd3fc;color:var(--oai);font-weight:600}
+  .g{background:var(--gatebg);border-color:#fcd34d;color:var(--gate)}
+  .ai .lane{background:#faf5ff}
+  .detail{margin:14px 28px 28px;border:1px solid #e5e7eb;border-radius:10px;padding:16px 20px;background:#fcfcfd}
+  .detail h2{font-size:16px;margin:0 0 6px}
+  .detail .meta{font-size:12px;color:#6b7280;margin-bottom:10px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .detail h3{font-size:13px;margin:8px 0 4px}
+  .detail ul{margin:0;padding-left:18px}
+  pre{background:#111827;color:#e5e7eb;padding:10px 12px;border-radius:8px;font-size:11.5px;overflow-x:auto;white-space:pre-wrap}
+  .nav{display:flex;gap:8px;margin-top:12px}
+  button{font:inherit;font-size:12px;padding:5px 12px;border-radius:6px;border:1px solid #d1d5db;background:#fff;cursor:pointer}
+  button:hover{background:#f3f4f6}
+  .note{font-size:12px;color:#4b5563;padding:0 28px 24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>One case, start to end: who does what, and where AI acts</h1>
+  <p class="sub">Example: reimbursement claim CL-1042, a 5-day hospital stay for diabetes complications, referred for investigation. Click any stage header (or use Next) to see what happens in it.</p>
+</header>
+<div class="legend">
+  <span><i class="sw" style="background:var(--humbg);border:1px solid #d1d5db"></i>Person does it (no AI)</span>
+  <span><i class="sw" style="background:var(--ragbg);border:1px solid #c4b5fd"></i>AGENTIC RAG: the agent searches and reasons over the case, with citations (F1–F4)</span>
+  <span><i class="sw" style="background:var(--oaibg);border:1px solid #7dd3fc"></i>OTHER AI: a single step, no free search (F5–F8)</span>
+  <span><i class="sw" style="background:var(--gatebg);border:1px solid #fcd34d"></i>Human gate: AI output stays a proposal until a person confirms it</span>
+</div>
+
+<div class="wrap"><div class="grid" id="grid"></div></div>
+<div class="detail" id="detail"></div>
+<p class="note">Rule across every stage (BR-001): the system never approves or rejects a claim. The AI only proposes; people confirm, and every AI step is logged under the case. Screen numbers (S05–S27) and AI functions (F1–F8) match step2_modules_and_screens.md and ai_usage_map.md.</p>
+
+<script>
+const lanes=[
+ ["cpe","R-CPE","Claim processing exec"],
+ ["scm","R-SCM","Senior claims manager"],
+ ["ca","R-CA","Claims assessor"],
+ ["mr","R-MR","Medical reviewer"],
+ ["cio","R-CIO","Field investigator"],
+ ["ai","AI service","background jobs (HD-05)"]
+];
+// each stage: title, status, cells {lane:[[type,text,screen]]}, detail
+const S=[
+ {t:"1. Create case",st:"New",c:{cpe:[["h","Creates case, enters claim no., route = reimbursement","S05"]]},
+  d:{who:"R-CPE",scr:"S05 Create Case",ai:"No AI",what:["CPE enters claim number, policy number, hospital and the intake route (reimbursement).","The case lands in CPE's work queue (S02)."],why:"Pure data entry; a person owns the record from the first minute."}},
+ {t:"2. Upload documents",st:"New",c:{cpe:[["h","Uploads 14 files, tags each one (bill, discharge summary, ...)","S06"]],ai:[["o","Jobs queued: one per file","S08"]]},
+  d:{who:"R-CPE",scr:"S06 Upload & Tagging, S08 Task Status",ai:"Starts OTHER AI jobs",what:["Each file is stored as its own document with metadata tags (DD-01).","On upload the backend puts one job per file in the queue; nobody waits on screen (DD-02, HD-05)."],why:"Uploading is the trigger for all background preparation."}},
+ {t:"3. AI prepares the case",st:"Preparing",c:{cpe:[["h","Watches live status; re-uploads lab.jpg that failed","S08"]],ai:[["o","F5 read scans, check tags, extract fields","S06/S08"],["o","F7 claim summary","S07"],["o","Index the case for search (HD-02)",""]]},
+  d:{who:"AI service (watched by R-CPE)",scr:"S08 Task Status, S07 Case Overview",ai:"OTHER AI: F5, F7",what:["F5: OCR each scan, check the tag the CPE chose, pull fields (dates, amounts, diagnosis). Low confidence is flagged, work continues (DD-05).","A failed file retries, then shows 'Failed – re-upload' (DD-06).","F7: a short claim summary on the case home.","Extracted pages go into this case's own search index; only agents working on this case can read it (HD-02)."],why:"Single-step AI: each job turns one input into one output. Nothing is searched or reasoned over yet, so no agent is needed."}},
+ {t:"4. Check documents",st:"Doc check",c:{cpe:[["g","Confirms or corrects every flag","S09"],["o","F6 drafts request letter for the missing ICU notes","S10"],["h","Asks for a waiver on a non-critical item","S11"]],scm:[["h","Approves waiver for a critical item (if any)","S11"]]},
+  d:{who:"R-CPE, R-SCM",scr:"S09, S10, S11",ai:"OTHER AI: F6 (letter)",what:["CPE confirms or corrects each AI flag (human gate).","F6 drafts the request-for-information letter from the gap list; CPE edits it before sending.","Waivers by criticality: CPE waives non-critical items, SCM approves critical ones (DD-08).","The case can move on with missing items flagged; unresolved flags block hand-off (DD-07)."],why:"The letter is drafted from a known gap list, so no search is needed."}},
+ {t:"5. Policy & cross-document checks",st:"In assessment",c:{ca:[["g","Accepts / corrects / rejects each finding","S12"]],ai:[["r","F1 one agent task per checklist item, in parallel","S12"]]},
+  d:{who:"AI agents, then R-CA",scr:"S12 Assessment Walkthrough",ai:"AGENTIC RAG: F1",rag:true,what:["Fan-out: one agent task per requirement (pre-existing disease, waiting period, length of stay, bill vs discharge summary, ...). They run in parallel within the step cap (HD-03, HD-05).","Each agent returns findings with page citations, stored as UNCONFIRMED proposals.","CA works through them on S12: accept, correct or reject."],why:"Answering 'is this a pre-existing disease within the waiting period?' needs several searches across several documents plus the policy wording. That is the job agentic RAG does."}},
+ {t:"6. Ask the case + medical review",st:"In assessment",c:{ca:[["r","F2 Ask-the-case: 'Was ICU stay advised?'","S13"]],mr:[["g","Reviews items tagged medical, in parallel with CA","S12"],["r","F2 Ask-the-case","S13"]],ai:[["r","Direct, streamed answer (not queued)","S13"]]},
+  d:{who:"R-CA, R-MR",scr:"S12, S13 Ask-the-Case",ai:"AGENTIC RAG: F2",rag:true,what:["CA and MR work tagged items in parallel; CA arbitrates any disagreement (DD-09).","Either can ask a free question. The agent searches only this case and its policy, and answers with citations.","An answer becomes a finding only if the user adds it."],why:"Free questions need search plus reasoning, answered in seconds, so this is the one AI call made directly instead of through the queue."}},
+ {t:"7. Referral",st:"Referred",c:{ca:[["h","Recommends investigation with reasons","S14"]],scm:[["h","Decides: refer, assigns CIO","S15/S16"]]},
+  d:{who:"R-CA, R-SCM",scr:"S14, S15, S16",ai:"No AI",what:["CA recommends; SCM decides (DD-10). No rule-based red flags in wave 1.","SCM assigns a field investigator; SCM can reassign later with a reason (DD-23)."],why:"A decision about a person's claim stays fully human."}},
+ {t:"8. Plan the investigation",st:"Under investigation",c:{cio:[["g","Adds / removes verification points","S17"]],ai:[["r","F3 suggests verification points","S17"]]},
+  d:{who:"AI agent, then R-CIO",scr:"S17 Investigation Plan",ai:"AGENTIC RAG: F3",rag:true,what:["The agent reads the confirmed referral findings and the checklist for this investigation type, searches the case, and proposes what to verify (for example: 'confirm admission date at hospital register', 'meet treating doctor').","CIO keeps, edits or removes each point."],why:"Points depend on what was found in this case, which needs search across findings, documents and the checklist."}},
+ {t:"9. Field work",st:"Under investigation",c:{cio:[["h","Visits hospital; uploads photos, statements from phone","S20"],["g","Confirms each mapping","S18/S19"]],ai:[["o","F5 reads new evidence","S20"],["r","F4 maps evidence to checklist, finds contradictions","S18/S19"]]},
+  d:{who:"R-CIO, AI agents",scr:"S20 Mobile Upload, S18, S19",ai:"OTHER AI F5 + AGENTIC RAG F4",rag:true,what:["CIO uploads evidence from a phone browser (DD-12); F5 reads it.","F4: an agent per checklist point compares new evidence with the claim documents, maps it, and flags contradictions (e.g. register shows admission 2 days later than the bill).","CIO accepts, re-maps or enters manually (DD-11)."],why:"Matching new evidence against everything already on file is search plus comparison, so it is agentic RAG."}},
+ {t:"10. Draft Investigation Report",st:"Report draft",c:{cio:[["g","Edits draft; writes sections 9 & 10 by hand; submits","S21"]],ai:[["o","F8 full draft from CONFIRMED findings only","S21"]]},
+  d:{who:"R-CIO",scr:"S21 Report Editor",ai:"OTHER AI: F8 (not agentic)",what:["Fan-in: drafting starts only after findings are confirmed.","F8 writes the full draft; every sentence traces to a confirmed finding and its pages (DD-13).","Per-section refine/regenerate is limited (configurable). Sections 9 and 10 are human-only. Typed text is labelled 'author text' (DD-20)."],why:"Drafting is deliberately NOT agentic: it may not search freely, so nothing unconfirmed can slip into the report."}},
+ {t:"11. Review + Assessment Note",st:"Under review",c:{scm:[["g","Comments per section / approves / reopens","S22"],["g","Reviews Assessment Note","S22"]],ca:[["o","F8 drafts Assessment Note; CA edits","S21"]]},
+  d:{who:"R-SCM, R-CA",scr:"S22 Report Review, S21",ai:"OTHER AI: F8",what:["SCM comments per section; only commented sections unlock on return, with a diff on resubmit (DD-14).","SCM can reopen the investigation with a reason (DD-15).","Approved report goes back to CA, who writes the Assessment Note (F8 helps), then SCM reviews it (DD-22)."],why:"Review is a human gate on the whole document."}},
+ {t:"12. Export & close",st:"Closed",c:{scm:[["h","Exports DOCX + locked PDF; clicks Close","S23"]],cpe:[["h","Can export","S23"]]},
+  d:{who:"R-SCM (R-CPE can export)",scr:"S23 Export & Close, S24 Timeline",ai:"No AI",what:["DOCX + PDF; the PDF is the locked, official copy (DD-16).","Close is a separate manual action; SCM can reopen with a reason (DD-17).","S24 shows the full timeline: every human action and every AI step, side by side."],why:"The claim decision itself happens outside this system, made by people."}}
+];
+const g=document.getElementById('grid');
+let cur=0;
+function build(){
+ g.innerHTML='<div class="hd" style="cursor:default">Role / stage</div>'+
+  S.map((s,i)=>`<div class="hd${i==cur?' on':''}" onclick="sel(${i})"><b>${s.t}</b>${s.st}</div>`).join('')+
+  lanes.map(([k,n,sm])=>`<div class="lane"${k=='ai'?' style="background:#faf5ff"':''}>${n}<small>${sm}</small></div>`+
+   S.map((s,i)=>`<div class="cell${i==cur?' on':''}" onclick="sel(${i})">${(s.c[k]||[]).map(([ty,tx,sc])=>`<div class="box ${ty}">${tx}${sc?`<span class="s">${sc}</span>`:''}</div>`).join('')}</div>`).join('')).join('');
+}
+const react=`Example ReAct loop: task "pre-existing disease?"
+Thought: need diagnosis and history
+Act:     search_case_docs("diagnosis", type=discharge_summary)
+Observe: "Type 2 diabetes, known case 6 yrs"  (DS p.2)
+Thought: need policy start date
+Act:     search_case_docs("policy inception")  -> 2025-04-01 (PS p.1)
+Act:     search_reference("PED waiting period") -> 36 months (Policy 4.1)
+Act:     check_date_condition(...)             -> within waiting period
+Act:     return_findings("Possible PED within waiting period",
+                         cites=[DS p.2, PS p.1, Policy 4.1])
+=> stored as UNCONFIRMED proposal -> a person confirms on screen`;
+function sel(i){
+ cur=i;build();const s=S[i],d=s.d;
+ document.getElementById('detail').innerHTML=`<h2>${s.t} <span style="font-weight:400;color:#6b7280">· status: ${s.st}</span></h2>
+ <div class="meta">Who: ${d.who} · Screens: ${d.scr} · AI: <b>${d.ai}</b></div>
+ <div class="cols"><div><h3>What happens</h3><ul>${d.what.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <h3>Why this kind of AI (or none)</h3><p style="margin:0">${d.why}</p></div>
+ <div>${d.rag?`<h3>Inside the agent</h3><pre>${react}</pre>`:`<h3>Inside this stage</h3><p style="margin:0;color:#4b5563">${d.ai=='No AI'?'People only. Nothing here is generated.':'One AI call per input: input → model → output → person confirms. No search, no loop.'}</p>`}</div></div>
+ <div class="nav"><button onclick="sel(${Math.max(0,i-1)})">◀ Previous</button><button onclick="sel(${Math.min(S.length-1,i+1)})">Next ▶</button></div>`;
+}
+sel(0);
+</script>
+</body>
+</html>
